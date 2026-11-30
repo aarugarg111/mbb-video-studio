@@ -123,6 +123,9 @@ const SHOTS = {
   'mbb-desktop-parties': [SHOP, 1],
   'mbb-desktop-items': [SHOP, 1],
   'mbb-desktop-create-invoice': [SHOP, 2.2, [T('upload')]],
+  /* Record Payment is this screen's payoff - Unpaid becomes Paid - and the
+     two compliance buttons beside it now work too; the IRN beat is
+     mbb-desktop-invoice with generate-einvoice tapped. */
   'mbb-desktop-invoice': [SHOP, 2.2, [T('record-payment')]],
   'mbb-desktop-purchase': [SHOP, 2.2, [T('upload')]]
 };

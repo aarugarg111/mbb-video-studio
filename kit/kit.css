@@ -1139,6 +1139,14 @@
    than the file ones: an outline in the app's blue, no fill. */
 .mb-vbtn.link { margin-left: auto; border-color: var(--dsk-link-edge); color: var(--dsk-link); }
 .mb-vbtn.link + .mb-vbtn.link { margin-left: 0; }
+/* The two compliance actions, and what comes back from them. E-way Bill is
+   filled and e-Invoice outlined in the recording; once either has run, it
+   reads as done. */
+.mb-vbtn.link.done { background: var(--mbb-success-tint); border-color: var(--mbb-green); color: var(--mbb-green); }
+.mb-irn-chip { margin-left: 6px; padding: 2px 7px; border-radius: 4px; background: var(--mbb-success-tint); color: var(--mbb-green); font-size: 7px; font-weight: 700; }
+.mb-irn { display: flex; align-items: center; gap: 7px; margin-top: 6px; padding: 5px 8px; border-radius: 5px; background: var(--mbb-success-tint); font-size: 7.5px; color: var(--mbb-green); }
+.mb-irn-no { font-weight: 700; }
+.mb-irn-link { margin-left: auto; color: var(--dsk-link); text-decoration: underline; }
 .mb-vbtn.primary { border-color: var(--dsk-purple); background: var(--dsk-purple); color: var(--mbb-surface); }
 
 .mb-view-body { flex: 1; min-height: 0; display: flex; gap: 10px; }

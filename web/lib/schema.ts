@@ -136,7 +136,8 @@ export const SCREENS = {
   /* The billing flow itself: open the catalogue, search it, add lines, put
      them on the bill, save. The same beats as the phone's create-invoice. */
   'mbb-desktop-create-invoice': ['add-item', 'item-search', 'add-item-0', 'add-item-1', 'add-to-bill', 'save', 'add-party', 'upload', 'proceed'],
-  'mbb-desktop-invoice': ['create-sales-invoice', 'record-payment', 'share', 'share-whatsapp', 'download-pdf', 'theme-store'],
+  'mbb-desktop-invoice': ['create-sales-invoice', 'record-payment', 'share', 'share-whatsapp',
+    'download-pdf', 'theme-store', 'generate-eway', 'generate-einvoice'],
   'mbb-desktop-purchase': ['add-item', 'item-search', 'add-item-0', 'add-item-1', 'add-to-bill', 'upload', 'proceed', 'save', 'add-party'],
   'sales-list': ['change-range', 'sort', 'filter-sales', 'bill-row-0', 'share-link', 'received-payment', 'new-bill'],
   'profit-loss': ['change-range', 'pdf', 'excel', 'net-profit']

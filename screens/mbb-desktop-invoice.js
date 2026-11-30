@@ -29,6 +29,8 @@ export const targets = {
   /* The rail's own button, where a laptop bill starts. */
   'create-sales-invoice': { x: 63, y: 46 },
   'record-payment': { x: 665, y: 93 },
+  'generate-eway': { x: 481, y: 94 },
+  'generate-einvoice': { x: 574, y: 94 },
   'share': { x: 357, y: 93 },
   /* On the icon and the word, not the middle of the row behind them. */
   'share-whatsapp': { x: 349, y: 140 },
@@ -107,6 +109,8 @@ export function zoomPointsFor(data) {
 }
 
 export const tapEffects = {
+  'generate-einvoice': { irn: 1 },
+  'generate-eway': { eway: 1 },
   'record-payment': { paid: 1 },
   share: { sharing: 1 },
   'share-whatsapp': { sharing: 0 }
@@ -121,6 +125,12 @@ export function render(data, state) {
   const sums = summarise(data?.items ?? []);
   const inv = invoiceOf(data ?? {});
   const paid = Number(state?.paid ?? 0) > 0;
+  /* Once the IRN is back, the bill carries it. From myBillBook's own
+     e-Invoicing screenshot: a green "IRN Generated" chip up top, the IRN
+     itself, and a link to the document it stands for. */
+  const irn = Number(state?.irn ?? 0) > 0;
+  const eway = Number(state?.eway ?? 0) > 0;
+  const irnNumber = String(data?.invoice?.irn ?? '29ABCDE1234F1Z5');
   const sharing = Number(state?.sharing ?? 0) > 0;
   const received = paid ? sums.total : 0;
 
@@ -145,6 +155,7 @@ export function render(data, state) {
       <span class="ico">${icons.back(13)}</span>
       <div class="mb-title sm">Sales Invoice #${esc(String(inv.number))}</div>
       <span class="mb-status ${paid ? 'paid' : ''}">${paid ? 'Paid' : 'Unpaid'}</span>
+      ${irn ? '<span class="mb-irn-chip">IRN Generated</span>' : ''}
     </div>
 
     <div class="mb-theme-strip" id="theme-store">
@@ -157,10 +168,28 @@ export function render(data, state) {
       ${action('Download PDF', 'download', 'download-pdf', '', true)}
       ${action('Print PDF', 'print', '', '', true)}
       ${action('Share', 'share', 'share', '', true)}
-      ${action('Generate E-way Bill', '', '', 'link')}
-      ${action('Generate e-Invoice', '', '', 'link')}
+      <!-- These two were DRAWN and had no ids, so nothing could tap them and
+           the model was never told they existed - the same way the phone's
+           bottom nav sat there untappable until a help clip pressed the wrong
+           button. They are the two compliance actions a wholesale script asks
+           for by name. -->
+      ${action('Generate E-way Bill', '', 'generate-eway', 'link' + (eway ? ' done' : ''))}
+      ${action('Generate e-Invoice', '', 'generate-einvoice', 'link' + (irn ? ' done' : ''))}
       ${action('Record Payment In', '', 'record-payment', 'primary')}
     </div>
+
+    ${irn ? `
+      <div class="mb-irn">
+        <span class="ico">${icons.check(10)}</span>
+        <span class="mb-irn-no">IRN : ${esc(irnNumber)}</span>
+        <span class="mb-irn-link">View e-Invoice (JSON/PDF)</span>
+      </div>` : ''}
+    ${eway && !irn ? `
+      <div class="mb-irn">
+        <span class="ico">${icons.check(10)}</span>
+        <span class="mb-irn-no">E-way Bill generated</span>
+        <span class="mb-irn-link">View E-way Bill</span>
+      </div>` : ''}
 
     <div class="mb-view-body">
       <div class="mb-paper">
