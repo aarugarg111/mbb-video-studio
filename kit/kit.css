@@ -2013,9 +2013,14 @@
    sentence, so it is drawn rather than written. */
 .itemform .gdarrow { display: flex; justify-content: center; margin-top: 9px; color: var(--mbb-primary); }
 
-/* The transfer, once it is made. */
-.itemform .gddone { display: flex; align-items: center; gap: 8px; margin: 20px 17px 0; padding: 11px 13px; border-radius: 6px; background: var(--mbb-success-tint); font-size: 11px; font-weight: 500; color: var(--mbb-green); }
-.itemform .gddone .ico { color: var(--mbb-green); }
+/* The transfer, once it is made: the app's own card over the screen, with a
+   green tick. Not a line of text on the form - see stock-transfer.js. */
+.gdscrim { position: absolute; inset: 0; background: var(--mbb-card-shadow); }
+.gdmodal { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); width: 252px; box-sizing: border-box; padding: 22px 18px 20px; border-radius: 10px; background: var(--mbb-surface); box-shadow: 0 6px 24px var(--mbb-card-shadow); text-align: center; }
+.gdmodal .gdx { position: absolute; right: 11px; top: 10px; color: var(--mbb-ink-muted); }
+.gdtick { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; margin: 0 auto; border-radius: 999px; background: var(--mbb-success-tint); color: var(--mbb-green); }
+.gdmsg { margin-top: 13px; font-size: 12.5px; font-weight: 700; color: var(--mbb-ink); }
+.gdsub2 { margin-top: 5px; font-size: 10px; color: var(--mbb-ink-muted); }
 
 /* A transfer has one button and no second action beside it, so it takes the
    width the two would have shared. */

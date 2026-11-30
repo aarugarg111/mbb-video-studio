@@ -31,9 +31,18 @@ export const targets = {
   transfer: { x: 195, y: 802 }
 };
 
-/* Tapping Transfer completes it. The confirmation is part of this screen
- * rather than a screen of its own: the app returns here with the entry made,
- * and a clip that cuts away loses the one frame that proves it worked. */
+/* Tapping Transfer completes it, and the app says so in a MODAL - a white
+ * card over the form with a green tick and "Stock Transferred Successfully".
+ *
+ * This was an inline green strip under the quantity until the product demo
+ * showed otherwise (Billing Software for Wholesalers - Product Demo, at
+ * 1:55). The difference matters on camera: a modal stops the screen and is
+ * unmissable in a two-second cut, which is exactly why the app uses one. */
+/* The confirmation covers the button that summoned it, so the ring is given
+ * its moment first - otherwise the ripple is drawn on the card instead of on
+ * Transfer Stock, which looks like a finger pressing a message. */
+export const dismisses = ['transfer'];
+
 export const tapEffects = {
   transfer: { done: 1 }
 };
@@ -97,13 +106,16 @@ export function render(data, state) {
     </div>
   </div>
 
+  <div class="savebar"><div class="savebtn wide" id="transfer">Transfer Stock</div></div>
+
   ${done
-    ? `<div class="gddone">
-         <span class="ico">${icons.check(18)}</span>
-         <span>${qty} ${unit} moved to ${esc(to)}</span>
+    ? `<div class="gdscrim"></div>
+       <div class="gdmodal">
+         <span class="ico gdx">${icons.close(12)}</span>
+         <div class="gdtick"><span class="ico">${icons.check(26)}</span></div>
+         <div class="gdmsg">Stock Transferred Successfully</div>
+         <div class="gdsub2">${qty} ${unit} moved to ${esc(to)}</div>
        </div>`
     : ''}
-
-  <div class="savebar"><div class="savebtn wide" id="transfer">${done ? 'Transferred' : 'Transfer Stock'}</div></div>
 </div>`;
 }

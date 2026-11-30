@@ -29,6 +29,11 @@ export const targets = {
   transfer: { x: 518, y: 349 }
 };
 
+/* The confirmation covers the button that summoned it, so the ring is given
+ * its moment first - otherwise the ripple is drawn on the card instead of on
+ * Transfer Stock, which looks like a finger pressing a message. */
+export const dismisses = ['transfer'];
+
 export const tapEffects = {
   transfer: { done: 1 }
 };
@@ -72,16 +77,25 @@ export function render(data, state) {
       ${field('Item', esc(item.name || 'Item'), 'item-field', true)}
       ${field('Quantity', `${qty} ${unit}`, 'quantity')}
       ${field('Date', 'Today')}
-      ${done ? `
-        <div class="ci-note">
-          <span class="ico">${icons.check(11)}</span>${qty} ${unit} moved to ${esc(to)}
-        </div>` : ''}
+
     </div>
 
     <div class="ci-foot">
       <div class="mb-abtn ghost">Cancel</div>
-      <div class="mb-abtn primary" id="transfer">${done ? 'Transferred' : 'Transfer Stock'}</div>
+      <div class="mb-abtn primary" id="transfer">Transfer Stock</div>
     </div>
   </div>
+
+  <!-- The app's own confirmation: a card over everything with a green tick,
+       not a line of text on the form. See the note in stock-transfer.js. -->
+  ${done
+    ? `<div class="gdscrim"></div>
+       <div class="gdmodal">
+         <span class="ico gdx">${icons.close(10)}</span>
+         <div class="gdtick"><span class="ico">${icons.check(20)}</span></div>
+         <div class="gdmsg">Stock Transferred Successfully</div>
+         <div class="gdsub2">${qty} ${unit} moved to ${esc(to)}</div>
+       </div>`
+    : ''}
 </div>`;
 }
