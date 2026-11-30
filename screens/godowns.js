@@ -36,7 +36,7 @@ export const name = 'godowns';
  */
 export const targets = {
   'create-godown': { x: 118, y: 743 },
-  'transfer-stock': { x: 275, y: 743 },
+  'transfer-stock': { x: 268, y: 743 },
   'godown-row-0': { x: 195, y: 188 },
   'godown-row-1': { x: 195, y: 281 }
 };
@@ -85,6 +85,20 @@ export function stockValue(data) {
  * than a list that stops.
  */
 export const MAIN = 'Main Location';
+
+/* What the app calls each kind of place, in the order the cards sit in:
+ * Main, then Secondary, then Outlet. Taken from myBillBook's own screenshots
+ * of the page, where every card carries one of these as a chip. */
+export const KINDS = ['Main', 'Secondary', 'Outlet'];
+
+/* The item code the table shows beside the name. The app has a real one;
+ * a recipe rarely gives one, so it is made from the name - deterministic, so
+ * the same item has the same code in every frame of every clip. */
+export function codeFor(item, i = 0) {
+  if (item?.code) return String(item.code);
+  const letters = String(item?.name ?? 'ITM').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3) || 'ITM';
+  return `${letters}${String(i + 1).padStart(3, '0')}`;
+}
 const SECOND = 'Warehouse';
 const ROWS = 3;
 
@@ -125,7 +139,12 @@ export function spread(data) {
   const sum = weights.reduce((a, b) => a + b, 0) || 1;
   return places.map((place, i) => ({
     name: place.name,
+    kind: KINDS[i] ?? 'Secondary',
     address: place.address || (i === 0 ? home : ''),
+    /* The card shows a city under the name, not the whole street address.
+       The last part of an address is the city often enough, and a recipe
+       that cares says so outright. */
+    city: place.city || String(place.address || (i === 0 ? home : '')).split(',').map(s => s.trim()).filter(Boolean).slice(-1)[0] || '',
     value: Math.round((total * weights[i]) / sum),
     items: Math.max(1, Math.round((items * weights[i]) / sum))
   }));
@@ -139,7 +158,7 @@ export function render(data, state) {
       <div class="itcard gdcard" id="godown-row-${i}">
         <div class="av">${esc(String(place.name).trim().charAt(0).toUpperCase())}</div>
         <div class="info">
-          <div class="nm">${esc(place.name)}${i === 0 ? '<span class="gdchip">Primary</span>' : ''}</div>
+          <div class="nm">${esc(place.name)}<span class="gdchip k${i}">${esc(KINDS[i] ?? 'Secondary')}</span></div>
           <div class="gdsub">${esc(place.address || 'No address added')}</div>
           <div class="cols">
             <div><div class="l">Items</div><div class="v">${place.items}</div></div>
@@ -152,7 +171,7 @@ export function render(data, state) {
 <div class="screen itemsscreen" style="background: var(--mbb-page)">
   <div class="topbar">
     <span class="ico back">${icons.back(24)}</span>
-    <div class="ttl">Godown (Warehouse)</div>
+    <div class="ttl">Godown Management</div>
     <span class="ico">${icons.search(21)}</span>
   </div>
 
@@ -171,7 +190,7 @@ export function render(data, state) {
   </div>
 
   <div class="floatbtns">
-    <div class="fb create" id="create-godown"><span class="ico">${icons.plusCircle(20)}</span>Create Godown</div>
+    <div class="fb create" id="create-godown"><span class="ico">${icons.plusCircle(20)}</span>Add Godown</div>
     <div class="fb bulk" id="transfer-stock"><span class="ico">${icons.sync(20)}</span>Transfer Stock</div>
   </div>
 

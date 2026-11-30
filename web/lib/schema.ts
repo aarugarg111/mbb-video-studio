@@ -37,14 +37,14 @@ export const SCREENS = {
      own four steps: see the locations, make one, move stock, count it where
      it sits. */
   godowns: ['create-godown', 'transfer-stock', 'godown-row-0', 'godown-row-1'],
-  'create-godown': ['godown-name', 'godown-address', 'godown-phone', 'save'],
+  'create-godown': ['godown-name', 'godown-address', 'godown-city', 'save'],
   'stock-transfer': ['from-godown', 'to-godown', 'item-field', 'quantity', 'transfer'],
   'godown-stock': ['loc-0', 'loc-1', 'transfer-stock',
     'item-row-0', 'item-row-1', 'item-row-2', 'item-row-3', 'item-row-4'],
   /* The same feature on a laptop. The list and the counting are one page
      there, because a laptop can show both at once. */
-  'mbb-desktop-godowns': ['create-godown', 'transfer-stock', 'godown-row-0', 'godown-row-1'],
-  'mbb-desktop-create-godown': ['godown-name', 'godown-address', 'godown-phone', 'save'],
+  'mbb-desktop-godowns': ['add-godown', 'transfer-stock', 'godown-row-0', 'godown-row-1'],
+  'mbb-desktop-create-godown': ['godown-name', 'godown-address', 'godown-city', 'save'],
   'mbb-desktop-stock-transfer': ['from-godown', 'to-godown', 'item-field', 'quantity', 'transfer'],
   parties: ['party-row-0', 'party-row-1', 'send-reminder-0', 'shared-ledgers', 'create-party', 'search'],
   'scan-bills': ['open-camera', 'upload-pdf', 'browse-gallery'],

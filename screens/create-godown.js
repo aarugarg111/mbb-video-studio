@@ -21,7 +21,7 @@ export const name = 'create-godown';
 export const targets = {
   'godown-name': { x: 195, y: 110 },
   'godown-address': { x: 195, y: 183 },
-  'godown-phone': { x: 195, y: 256 },
+  'godown-city': { x: 195, y: 256 },
   save: { x: 195, y: 802 }
 };
 
@@ -30,12 +30,13 @@ export function render(data, state) {
      recipe types into this form with the ordinary `type` action. */
   const typed = state?.typed ?? '';
   const address = state?.address ?? '';
+  const city = state?.city ?? '';
 
   return `
 <div class="screen itemform" style="background: var(--mbb-page)">
   <div class="topbar">
     <span class="ico back">${icons.back(24)}</span>
-    <div class="ttl">Create Godown</div>
+    <div class="ttl">Add Godown</div>
   </div>
 
   <div class="fl">Godown Name<span class="req">*</span></div>
@@ -48,14 +49,11 @@ export function render(data, state) {
   <div class="fl">Address</div>
   <div class="inp" id="godown-address"><span class="${address ? 'grow' : 'grow muted'}">${address ? esc(address) : 'Optional'}</span></div>
 
-  <div class="fl">Contact Number</div>
-  <div class="inp" id="godown-phone">
-    <!-- An invented number, like every other number in this studio. The
-         recordings these screens were built from hold real ones and not one
-         of them is in the code. -->
-    <span class="grow muted">98765 43210</span>
-    <span class="ico muted">${icons.person(20)}</span>
-  </div>
+  <!-- City, not a phone number. The app's own Add Godown dialog asks for
+       the name, the street address and the city - see the screenshots named
+       in godowns.js. -->
+  <div class="fl">City</div>
+  <div class="inp" id="godown-city"><span class="${city ? 'grow' : 'grow muted'}">${city ? esc(city) : 'Select city'}</span><span class="ico muted">${icons.chevDown(16)}</span></div>
 
   <!-- Why a second location changes anything, said once on the screen that
        creates it. Without this the form is two boxes and a button, and a
@@ -65,6 +63,6 @@ export function render(data, state) {
     <span>Stock can be added, sold and transferred separately for each godown.</span>
   </div>
 
-  <div class="savebar"><div class="savebtn wide" id="save">Save Godown</div></div>
+  <div class="savebar"><div class="savebtn wide" id="save">Save</div></div>
 </div>`;
 }

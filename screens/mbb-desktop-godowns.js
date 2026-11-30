@@ -2,46 +2,54 @@ import { esc } from '../src/esc.js';
 import { icons } from '../src/icons.js';
 import { formatINR } from '../src/money.js';
 import { itemsFor } from './items.js';
-import { spread, stockValue } from './godowns.js';
+import { spread, stockValue, codeFor, KINDS } from './godowns.js';
 import { atPlace } from './godown-stock.js';
-import { sidebar, topActions, pendingActions } from './mbb-desktop-chrome.js';
+import { sidebar, pendingActions } from './mbb-desktop-chrome.js';
 
 export const name = 'mbb-desktop-godowns';
 
-/* Godowns on a laptop - the locations AND what each one holds, in one table.
+/* Godown Management on a laptop.
  *
- * On the phone those are two screens, because a phone can only show one
- * thing: the list of places, then the shelf counted at one of them. The
- * laptop shows both at once, which is the whole reason this shape exists -
- * and it is what a wholesaler actually does with it, looking down a column
- * to see which shed is empty.
+ * REBUILT against myBillBook's own product screenshots of this page
+ * (mybillbook.in/s/features/godown-management: godown-management.png and
+ * Godown-.png). The first version was a table of locations, invented from
+ * the Items page because there was nothing to look at. The real page is not
+ * a table at all:
  *
- * So both phone screens recast to this one (src/shape.js): godowns for the
- * places, godown-stock for the counting.
+ *   - The godowns are CARDS across the top, each with a chip saying what
+ *     kind it is - Main, Secondary, Outlet - the city under the name, and
+ *     two pills: how many items, and what they are worth.
+ *   - Between the cards sit Transfer Stock arrows, so the thing you do
+ *     between two places is drawn between the two places.
+ *   - Under them, one table of items with a COLUMN PER GODOWN, which is how
+ *     a wholesaler reads "where is my stock" in a single look.
+ *   - The heading is "Godown Management". "Godown (Warehouse)" is the
+ *     SIDEBAR entry, not the page title - the first version had that wrong.
+ *   - The button says "Add Godown", not "Create Godown".
  *
- * DISCLOSED: no reference frame of this page exists. The furniture - the
- * rail, the stat cards, the table - is the laptop Items page's, which IS
- * taken from a frame. The columns are the ones the feature needs. Check it
- * against the app before a support clip made from it goes to a customer.
+ * Still DISCLOSED: those are the product's own marketing screenshots rather
+ * than a frame captured from the running app. They agree with each other and
+ * with the feature page's words, so the layout, the labels and the chips are
+ * taken as read. Check against the app before a support clip goes out.
  */
 export const device = 'desktop';
 export const url = 'mybillbook.in/app/home/items/godown';
 
-/* Where the camera rests - right of the rail, like the other laptop pages,
- * so what goes out of frame when a 16:9 window fills a 9:16 video is chrome
- * rather than the numbers. */
 export const focus = { x: 423, y: 203 };
 
 /* Coordinates are in the desktop's 720x405 space and are MEASURED. */
 export const targets = {
-  'create-godown': { x: 666, y: 118 },
-  'transfer-stock': { x: 569, y: 118 },
-  'godown-row-0': { x: 423, y: 185 },
-  'godown-row-1': { x: 423, y: 220 }
+  'add-godown': { x: 352, y: 21 },
+  'transfer-stock': { x: 659, y: 175 },
+  /* The cards sit side by side, so these are far APART across the page
+     rather than one under the other - which is what a table would have
+     given, and what the invented first version had. */
+  'godown-row-0': { x: 273, y: 103 },
+  'godown-row-1': { x: 572, y: 103 }
 };
 
-/* The second location's column, switched by tapping its row - the laptop's
- * answer to the phone's chips. */
+/* Which card is picked out. The column for that godown lifts with it, which
+ * is the beat for "is the stock at the shed or at the shop". */
 export const tapEffects = {
   'godown-row-0': { place: 0 },
   'godown-row-1': { place: 1 }
@@ -50,37 +58,35 @@ export const tapEffects = {
 export function render(data, state) {
   const places = spread(data);
   const place = Number(state?.place ?? 0) === 1 && places.length > 1 ? 1 : 0;
-  /* Four rows, because the window is 405 tall and this page carries two
-     tables. A fifth row is a row nobody can see: the first draft put six
-     here and the laptop frame cut the table off mid-item. */
-  const items = itemsFor(data).slice(0, 4);
+  /* Five rows: what the real page shows, and what fits in the window. */
+  const items = itemsFor(data).slice(0, 5);
 
-  const card = (label, value, icon, kind, id) => `
-    <div class="mb-stat ${kind}" ${id ? `id="${id}"` : ''}>
-      <div class="mb-stat-k"><span class="ico">${icons[icon](11)}</span>${esc(label)}</div>
-      <div class="mb-stat-v">${esc(value)}</div>
+  const card = (p, i) => `
+    <div class="gdw-card k${i}${i === place ? ' on' : ''}" id="godown-row-${i}">
+      <div class="gdw-head">
+        <span class="ico gdw-ico">${icons.store(18)}</span>
+        <span class="gdw-kind">${esc(KINDS[i] ?? 'Secondary')}</span>
+      </div>
+      <div class="gdw-nm">${esc(p.name)}</div>
+      <div class="gdw-at">${esc(p.city || p.address || '-')}</div>
+      <div class="gdw-pills">
+        <span class="gdw-pill"><b>${p.items}</b> Items</span>
+        <span class="gdw-pill val"><b>${formatINR(p.value)}</b> Stock Value</span>
+      </div>
     </div>`;
 
-  /* The locations, then the shelf counted at the one that is selected. Two
-     tables would need scrolling on a 405-tall window; one table with a
-     column per location says the same thing and fits. */
+  /* Drawn BETWEEN the cards, the way the page draws it. */
+  const arrow = `
+    <div class="gdw-arrow"><span class="ico">${icons.sync(13)}</span>Transfer Stock</div>`;
+
+  const cards = places.map((p, i) => (i ? arrow + card(p, i) : card(p, i))).join('');
+
   const row = (item, i) => `
-    <div class="mb-row" id="item-row-${i}">
+    <div class="mb-row gdw-row" id="item-row-${i}">
       <div class="mb-c nm">${esc(item.name)}</div>
-      <!-- One column per location, in the table's own four-column grid -
-           cat, then kind. Two location columns PLUS a total was five things
-           in four columns, and the headers printed on top of each other. -->
-      <div class="mb-c cat${place === 0 ? ' on' : ''}">${atPlace(item, 0).toFixed(1)} ${esc(item.unit || 'PCS')}</div>
-      <div class="mb-c kind${place === 1 ? ' on' : ''}">${places.length > 1 ? `${atPlace(item, 1).toFixed(1)} ${esc(item.unit || 'PCS')}` : '-'}</div>
-      <div class="mb-c bal">${Number(item.stock ?? 90).toFixed(1)} ${esc(item.unit || 'PCS')}</div>
-    </div>`;
-
-  const place_row = (p, i) => `
-    <div class="mb-row gdplace${i === place ? ' on' : ''}" id="godown-row-${i}">
-      <div class="mb-c nm">${esc(p.name)}${i === 0 ? '<span class="gdchip">Primary</span>' : ''}</div>
-      <div class="mb-c cat">${esc(p.address || '-')}</div>
-      <div class="mb-c kind">${p.items} items</div>
-      <div class="mb-c bal">${formatINR(p.value)}</div>
+      <div class="mb-c code">${esc(codeFor(item, i))}</div>
+      ${places.map((p, k) => `
+        <div class="mb-c gdq${k === place ? ' on' : ''}">${atPlace(item, k).toFixed(0)} ${esc(item.unit || 'PCS')}</div>`).join('')}
     </div>`;
 
   return `
@@ -89,41 +95,27 @@ export function render(data, state) {
 
   <div class="mb-main">
     <div class="mb-top">
-      <div class="mb-title">Godown (Warehouse)</div>
-      ${topActions([
-        { label: 'Stock Report', icon: 'ledger', kind: 'ghost' }
-      ])}
+      <div class="mb-title">Godown Management</div>
+      <div class="mb-abtn primary" id="add-godown"><span class="ico">${icons.plus(11)}</span>Add Godown</div>
     </div>
 
-    <div class="mb-stats">
-      ${card('Total Stock Value', formatINR(stockValue(data)), 'navItems', 'all')}
-      ${card('Locations', String(places.length), 'store', 'pay')}
-      ${card('Stock Here', formatINR(places[place].value), 'navItems', 'low')}
-    </div>
+    <div class="gdw-cards">${cards}</div>
 
     <div class="mb-bar">
-      <div class="mb-search"><span class="ico">${icons.search(11)}</span>Search by Godown Name</div>
+      <div class="mb-search"><span class="ico">${icons.search(11)}</span>Search Item, Item Code</div>
       <div class="mb-abtn ghost" id="transfer-stock"><span class="ico">${icons.sync(11)}</span>Transfer Stock</div>
-      <div class="mb-abtn primary" id="create-godown">Create Godown</div>
     </div>
 
-    <div class="mb-head-row">
-      <div class="mb-c nm">Godown</div>
-      <div class="mb-c cat">Address</div>
-      <div class="mb-c kind">Items</div>
-      <div class="mb-c bal">Stock Value</div>
-    </div>
-    ${places.map(place_row).join('')}
-
-    <div class="mb-head-row gdstockhead">
-      <div class="mb-c nm">Item</div>
-      <div class="mb-c cat">${esc(places[0].name)}</div>
-      <div class="mb-c kind">${esc(places[1]?.name ?? '-')}</div>
-      <div class="mb-c bal">All locations</div>
+    <div class="mb-head-row gdw-head-row">
+      <div class="mb-c nm">Item Name</div>
+      <div class="mb-c code">Item Code</div>
+      ${places.map(p => `<div class="mb-c gdq">${esc(p.name)}</div>`).join('')}
     </div>
     <div class="mb-rows">
       ${items.map(row).join('')}
     </div>
+    <div class="gdw-count">Showing 1 to ${items.length} of ${items.length} items${
+      stockValue(data) ? '' : ''}</div>
   </div>
 
   ${pendingActions()}

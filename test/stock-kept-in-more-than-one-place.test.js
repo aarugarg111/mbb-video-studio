@@ -36,7 +36,11 @@ test('the main location is the app\'s own, and says so', () => {
 
   const html = SCREENS.godowns.render(SHOP, {});
   assert.match(html, /Main Location/);
-  assert.match(html, /class="gdchip">Primary</);
+  /* "Main", not "Primary". The app's own cards carry Main, Secondary and
+     Outlet - see the screenshots named in screens/godowns.js. The first
+     version of this screen invented the word Primary. */
+  assert.match(html, /class="gdchip k0">Main</);
+  assert.match(SCREENS.godowns.render({ ...SHOP, godowns: [{ name: 'Shed' }] }, {}), /gdchip k1">Secondary</);
 });
 
 test('the main location carries the business address, not a blank', () => {

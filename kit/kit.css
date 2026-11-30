@@ -1969,21 +1969,41 @@
    chip says so, because a shop that did not create it should not wonder
    where it came from. */
 .gdchip { margin-left: 7px; padding: 2px 7px; border-radius: 999px; background: var(--mbb-tint-100); color: var(--mbb-primary); font-size: 8px; font-weight: 700; vertical-align: middle; }
+/* Main, Secondary, Outlet - the three the app's own cards carry, in its own
+   three colours. */
+.gdchip.k1 { background: var(--mbb-info); color: var(--mbb-surface); }
+.gdchip.k2 { background: var(--mbb-success-tint); color: var(--mbb-green); }
 
 /* Location chips sit at the same two places whatever the godowns are
    called - see the note in screens/godown-stock.js. */
 .fpills.gdlocs .fp { width: 118px; box-sizing: border-box; justify-content: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; line-height: 36px; text-align: center; }
 
-/* A godown's address is one line. Wrapped, it made the row three lines tall
-   and pushed the table below it out of the window. */
-.mb-row.gdplace .mb-c.cat { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mb-row.gdplace.on { background: var(--mbb-tint-100); }
-/* The second table's heading, under the locations it belongs to. A godown's
-   name can be long and the column is not, so it is cut rather than allowed
-   to print over the heading beside it. */
-.mb-head-row.gdstockhead { margin-top: 10px; }
-.mb-head-row.gdstockhead .mb-c.cat,
-.mb-head-row.gdstockhead .mb-c.kind { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 9px; }
+/* Godown Management on a laptop, built to the product's own screenshots of
+   the page: cards across the top with a Transfer Stock arrow between them,
+   then one item table with a column per godown. */
+.gdw-cards { display: flex; align-items: stretch; gap: 7px; padding: 10px 14px 0; }
+.gdw-card { flex: 1; min-width: 0; padding: 8px 10px 9px; border: 1px solid var(--mbb-border); border-radius: 8px; background: var(--mbb-surface); }
+.gdw-card.on { border-color: var(--mbb-primary-light); background: var(--mbb-tint-100); }
+.gdw-head { display: flex; align-items: center; justify-content: space-between; }
+.gdw-ico { color: var(--mbb-primary); }
+.gdw-kind { padding: 1px 7px; border-radius: 999px; background: var(--mbb-tint-100); color: var(--mbb-primary); font-size: 7.5px; font-weight: 700; }
+.gdw-card.k1 .gdw-kind { background: var(--mbb-info); color: var(--mbb-surface); }
+.gdw-card.k2 .gdw-kind { background: var(--mbb-success-tint); color: var(--mbb-green); }
+.gdw-nm { margin-top: 5px; font-size: 10.5px; font-weight: 700; color: var(--mbb-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gdw-at { margin-top: 2px; font-size: 8px; color: var(--mbb-ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gdw-pills { display: flex; gap: 5px; margin-top: 7px; }
+.gdw-pill { flex: 1; min-width: 0; padding: 4px 6px; border-radius: 5px; background: var(--mbb-strip-grey); font-size: 7.5px; color: var(--mbb-ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gdw-pill b { display: block; font-size: 9px; color: var(--mbb-ink); }
+.gdw-pill.val { background: var(--mbb-tint-100); }
+.gdw-arrow { flex: none; width: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 7.5px; line-height: 1.25; text-align: center; color: var(--mbb-ink-muted); }
+.gdw-arrow .ico { color: var(--mbb-primary); }
+
+/* The item table under them: name, code, then one column per place. */
+.mb-head-row.gdw-head-row .mb-c, .mb-row.gdw-row .mb-c { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mb-c.code { width: 84px; }
+.mb-c.gdq { width: 104px; text-align: right; padding-right: 10px; }
+.mb-c.gdq.on { color: var(--mbb-primary); font-weight: 700; }
+.gdw-count { padding: 7px 14px 0; font-size: 8px; color: var(--mbb-ink-muted); }
 
 /* Why a second location changes anything, on the form that creates one. */
 .itemform .gdnote { display: flex; align-items: flex-start; gap: 8px; margin: 20px 17px 0; padding: 10px 12px; border-radius: 6px; background: var(--mbb-tint-100); font-size: 10px; line-height: 1.5; color: var(--mbb-primary-deep); }
