@@ -60,6 +60,8 @@ import * as godownStock from './godown-stock.js';
 import * as mbbDesktopGodowns from './mbb-desktop-godowns.js';
 import * as mbbDesktopCreateGodown from './mbb-desktop-create-godown.js';
 import * as mbbDesktopStockTransfer from './mbb-desktop-stock-transfer.js';
+/* One party, opened: the ledger and the transactions behind a name. */
+import * as mbbDesktopParty from './mbb-desktop-party.js';
 
 export const SCREENS = {
   [home.name]: home,
@@ -75,6 +77,7 @@ export const SCREENS = {
   [mbbDesktopGodowns.name]: mbbDesktopGodowns,
   [mbbDesktopCreateGodown.name]: mbbDesktopCreateGodown,
   [mbbDesktopStockTransfer.name]: mbbDesktopStockTransfer,
+  [mbbDesktopParty.name]: mbbDesktopParty,
   [lowStock.name]: lowStock,
   [mbbDesktopLowStock.name]: mbbDesktopLowStock,
   [parties.name]: parties,

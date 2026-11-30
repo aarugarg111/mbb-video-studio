@@ -46,6 +46,11 @@ export const SCREENS = {
   'mbb-desktop-godowns': ['godown-select', 'add-godown', 'transfer-stock',
     'item-row-0', 'item-row-1', 'item-row-2', 'item-row-3'],
   'mbb-desktop-create-godown': ['godown-name', 'godown-address', 'godown-city', 'save'],
+  /* One party, opened: the two tabs, the statement's three actions, and the
+     rows themselves. */
+  'mbb-desktop-party': ['tab-transactions', 'tab-ledger', 'create-purchase-invoice',
+    'download-excel', 'print-pdf', 'share',
+    'row-0', 'row-1', 'row-2', 'led-0', 'led-1', 'led-2'],
   'mbb-desktop-stock-transfer': ['from-godown', 'to-godown', 'item-field', 'quantity', 'transfer'],
   parties: ['party-row-0', 'party-row-1', 'send-reminder-0', 'shared-ledgers', 'create-party', 'search'],
   'scan-bills': ['open-camera', 'upload-pdf', 'browse-gallery'],

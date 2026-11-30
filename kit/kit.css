@@ -1947,6 +1947,44 @@
 .ww-send { width: 22px; height: 22px; flex: none; border-radius: 999px; background: var(--wa-green); display: flex; align-items: center; justify-content: center; }
 .ww-send .ico { color: var(--wa-ground); }
 
+/* --- One party, opened -------------------------------------------------
+   The page behind a name in the Parties list: the tabs, the four figures
+   the ledger opens with, and the statement itself. Built from the product
+   demo at 2:40 and 2:56 - see screens/mbb-desktop-party.js. */
+/* Pushed to the right edge, not left to follow the title. The party's NAME
+   sits before it in the same row, so a long name moved the button and the
+   measured tap missed it by 20px - the audit caught it twice. */
+.mb-abtn.pt-make { width: 152px; box-sizing: border-box; justify-content: center; margin-left: auto; }
+.pt-tabs { display: flex; align-items: center; gap: 18px; margin: 0 14px; padding: 9px 2px 0; border-bottom: 1px solid var(--mbb-hairline); }
+.pt-tab { padding-bottom: 7px; font-size: 10px; font-weight: 500; color: var(--mbb-ink-muted); border-bottom: 2px solid transparent; }
+.pt-tab.on { color: var(--mbb-primary); font-weight: 700; border-bottom-color: var(--mbb-primary); }
+.pt-shared { margin-left: auto; display: flex; align-items: center; gap: 5px; font-size: 9px; color: var(--mbb-primary); }
+
+.pt-stats { display: flex; gap: 8px; margin: 10px 14px 0; }
+.pt-stat { flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid var(--mbb-border); border-radius: 6px; background: var(--mbb-surface); }
+.pt-stat-k { font-size: 8.5px; color: var(--mbb-ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pt-stat-v { margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--mbb-ink); }
+.pt-stat.over .pt-stat-k { color: var(--mbb-unpaid); }
+.pt-stat.got .pt-stat-k { color: var(--mbb-green); }
+
+.pt-bar { display: flex; align-items: center; gap: 8px; margin: 10px 14px 0; }
+.pt-bar .grow { flex-grow: 1; }
+.pt-range { display: flex; align-items: center; gap: 6px; padding: 5px 9px; border: 1px solid var(--mbb-border); border-radius: 5px; background: var(--mbb-surface); font-size: 9px; color: var(--mbb-ink-muted); }
+
+.mb-head-row.pt-head .mb-c, .mb-row.pt-row .mb-c { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The voucher's own name takes what the fixed columns leave. Without this it
+   collapsed to nothing and the statement had no "Opening Balance" on it. */
+.mb-head-row.pt-head .mb-c.nm, .mb-row.pt-row .mb-c.nm { flex: 1; min-width: 96px; }
+.mb-c.date { width: 74px; }
+.mb-c.sr { width: 112px; }
+.mb-c.amt { width: 86px; text-align: right; padding-right: 12px; }
+.mb-c.st { width: 72px; }
+.mb-row.pt-row.edge { background: var(--mbb-strip-grey); font-weight: 500; }
+.pt-flag { padding: 2px 7px; border-radius: 4px; background: var(--mbb-warning-tint); color: var(--mbb-unpaid); font-size: 8.5px; font-weight: 700; }
+.pt-flag.paid { background: var(--mbb-success-tint); color: var(--mbb-green); }
+.pt-due { font-size: 9px; color: var(--mbb-unpaid); font-weight: 600; }
+.pt-due.none { color: var(--mbb-ink-muted); font-weight: 400; }
+
 /* --- Godown (Warehouse) ------------------------------------------------
    Multi-location stock: the list of godowns, the form that makes one, the
    transfer between two, and the shelf counted at one place. Built from the
