@@ -43,7 +43,8 @@ export const SCREENS = {
     'item-row-0', 'item-row-1', 'item-row-2', 'item-row-3', 'item-row-4'],
   /* The same feature on a laptop. The list and the counting are one page
      there, because a laptop can show both at once. */
-  'mbb-desktop-godowns': ['add-godown', 'transfer-stock', 'godown-row-0', 'godown-row-1'],
+  'mbb-desktop-godowns': ['godown-select', 'add-godown', 'transfer-stock',
+    'item-row-0', 'item-row-1', 'item-row-2', 'item-row-3'],
   'mbb-desktop-create-godown': ['godown-name', 'godown-address', 'godown-city', 'save'],
   'mbb-desktop-stock-transfer': ['from-godown', 'to-godown', 'item-field', 'quantity', 'transfer'],
   parties: ['party-row-0', 'party-row-1', 'send-reminder-0', 'shared-ledgers', 'create-party', 'search'],

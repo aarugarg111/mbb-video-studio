@@ -2,35 +2,41 @@ import { esc } from '../src/esc.js';
 import { icons } from '../src/icons.js';
 import { formatINR } from '../src/money.js';
 import { itemsFor } from './items.js';
-import { spread, stockValue, codeFor, KINDS } from './godowns.js';
+import { spread, codeFor } from './godowns.js';
 import { atPlace } from './godown-stock.js';
 import { sidebar, pendingActions } from './mbb-desktop-chrome.js';
 
 export const name = 'mbb-desktop-godowns';
 
-/* Godown Management on a laptop.
+/* Godown (Warehouse) on a laptop - the page as the app really draws it.
  *
- * REBUILT against myBillBook's own product screenshots of this page
- * (mybillbook.in/s/features/godown-management: godown-management.png and
- * Godown-.png). The first version was a table of locations, invented from
- * the Items page because there was nothing to look at. The real page is not
- * a table at all:
+ * REBUILT TWICE. The first version was invented from the Items page. The
+ * second was built from myBillBook's marketing render of this page: godowns
+ * as cards across the top, with a column per godown in the table. Then the
+ * product demo turned up - "Billing Software for Wholesalers - Product Demo
+ * (Long Form)", the screen recording at 1:48-1:56 - and the running app does
+ * something else again:
  *
- *   - The godowns are CARDS across the top, each with a chip saying what
- *     kind it is - Main, Secondary, Outlet - the city under the name, and
- *     two pills: how many items, and what they are worth.
- *   - Between the cards sit Transfer Stock arrows, so the thing you do
- *     between two places is drawn between the two places.
- *   - Under them, one table of items with a COLUMN PER GODOWN, which is how
- *     a wholesaler reads "where is my stock" in a single look.
- *   - The heading is "Godown Management". "Godown (Warehouse)" is the
- *     SIDEBAR entry, not the page title - the first version had that wrong.
- *   - The button says "Add Godown", not "Create Godown".
+ *   - ONE godown at a time, chosen from a select at the top. Beside it a
+ *     green "Main Godown" chip when the chosen one is the main, the godown's
+ *     address, and edit and delete buttons for it.
+ *   - Opening the select shows a list headed "Active Godown".
+ *   - The table below is that godown's stock, with a CHECKBOX on every row:
+ *     Item name, Item Code, Item Batch, Stock QTY, Stock Value, Selling
+ *     Price, Purchase Price.
+ *   - "Transfer Stock" is an outlined button that acts on the ticked rows,
+ *     and before anything is ticked it says so in a tooltip: "Select items
+ *     to transfer stock".
  *
- * Still DISCLOSED: those are the product's own marketing screenshots rather
- * than a frame captured from the running app. They agree with each other and
- * with the feature page's words, so the layout, the labels and the chips are
- * taken as read. Check against the app before a support clip goes out.
+ * The cards were prettier. They were also not what a customer opening the
+ * app sees, and a support clip that shows a page they cannot find is worse
+ * than no clip. A marketing render is a picture of an idea; a screen
+ * recording is the product.
+ *
+ * DISCLOSED: the recording is zoomed in on each control in turn, so the
+ * PARTS are certain and their exact spacing on a full page is not. The
+ * heading is the one the feature page gives, because the recording never
+ * shows the top of the page.
  */
 export const device = 'desktop';
 export const url = 'mybillbook.in/app/home/items/godown';
@@ -39,54 +45,41 @@ export const focus = { x: 423, y: 203 };
 
 /* Coordinates are in the desktop's 720x405 space and are MEASURED. */
 export const targets = {
+  'godown-select': { x: 259, y: 75 },
   'add-godown': { x: 352, y: 21 },
-  'transfer-stock': { x: 659, y: 175 },
-  /* The cards sit side by side, so these are far APART across the page
-     rather than one under the other - which is what a table would have
-     given, and what the invented first version had. */
-  'godown-row-0': { x: 273, y: 103 },
-  'godown-row-1': { x: 572, y: 103 }
+  'transfer-stock': { x: 659, y: 119 },
+  'item-row-0': { x: 423, y: 231 },
+  'item-row-1': { x: 423, y: 263 },
+  'item-row-2': { x: 423, y: 295 },
+  'item-row-3': { x: 423, y: 327 }
 };
 
-/* Which card is picked out. The column for that godown lifts with it, which
- * is the beat for "is the stock at the shed or at the shop". */
+/* Opening the picker, and choosing the other place. Two beats a clip can
+ * play without leaving the page. */
 export const tapEffects = {
-  'godown-row-0': { place: 0 },
-  'godown-row-1': { place: 1 }
+  'godown-select': { picking: 1 },
+  'item-row-0': { ticked: 1 }
 };
+
+/* The list drops over the table, so the ring finishes on the select first. */
+export const dismisses = ['godown-select'];
 
 export function render(data, state) {
   const places = spread(data);
   const place = Number(state?.place ?? 0) === 1 && places.length > 1 ? 1 : 0;
-  /* Five rows: what the real page shows, and what fits in the window. */
-  const items = itemsFor(data).slice(0, 5);
-
-  const card = (p, i) => `
-    <div class="gdw-card k${i}${i === place ? ' on' : ''}" id="godown-row-${i}">
-      <div class="gdw-head">
-        <span class="ico gdw-ico">${icons.store(18)}</span>
-        <span class="gdw-kind">${esc(KINDS[i] ?? 'Secondary')}</span>
-      </div>
-      <div class="gdw-nm">${esc(p.name)}</div>
-      <div class="gdw-at">${esc(p.city || p.address || '-')}</div>
-      <div class="gdw-pills">
-        <span class="gdw-pill"><b>${p.items}</b> Items</span>
-        <span class="gdw-pill val"><b>${formatINR(p.value)}</b> Stock Value</span>
-      </div>
-    </div>`;
-
-  /* Drawn BETWEEN the cards, the way the page draws it. */
-  const arrow = `
-    <div class="gdw-arrow"><span class="ico">${icons.sync(13)}</span>Transfer Stock</div>`;
-
-  const cards = places.map((p, i) => (i ? arrow + card(p, i) : card(p, i))).join('');
+  const here = places[place];
+  const picking = Number(state?.picking ?? 0) > 0;
+  const ticked = Number(state?.ticked ?? 0) > 0;
+  const items = itemsFor(data).slice(0, 4);
 
   const row = (item, i) => `
     <div class="mb-row gdw-row" id="item-row-${i}">
+      <div class="mb-c tick"><span class="gdbox${ticked && i === 0 ? ' on' : ''}">${ticked && i === 0 ? icons.check(9) : ''}</span></div>
       <div class="mb-c nm">${esc(item.name)}</div>
       <div class="mb-c code">${esc(codeFor(item, i))}</div>
-      ${places.map((p, k) => `
-        <div class="mb-c gdq${k === place ? ' on' : ''}">${atPlace(item, k).toFixed(0)} ${esc(item.unit || 'PCS')}</div>`).join('')}
+      <div class="mb-c gdq">${atPlace(item, place).toFixed(0)} ${esc(item.unit || 'PCS')}</div>
+      <div class="mb-c gdq">${formatINR(Math.round(atPlace(item, place) * Number(item.purchase ?? item.rate ?? 0)))}</div>
+      <div class="mb-c gdq">${formatINR(item.rate ?? 0)}</div>
     </div>`;
 
   return `
@@ -99,23 +92,45 @@ export function render(data, state) {
       <div class="mb-abtn primary" id="add-godown"><span class="ico">${icons.plus(11)}</span>Add Godown</div>
     </div>
 
-    <div class="gdw-cards">${cards}</div>
+    <!-- One godown at a time, picked here. The chip is the app's own way of
+         saying which one the business started with. -->
+    <div class="gdpick">
+      <div class="gdsel" id="godown-select">
+        <span class="grow">${esc(here.name)}</span>
+        <span class="ico">${icons.chevDown(12)}</span>
+      </div>
+      ${place === 0 ? '<span class="gdmain">Main Godown</span>' : ''}
+      <span class="gdaddr">${esc(here.address || here.city || '')}</span>
+      <span class="gdact">${icons.edit(12)}</span>
+      <span class="gdact del">${icons.trash(12)}</span>
+
+      <!-- Hung off the picker itself. Positioned against the whole screen it
+           landed under the rail, because the rail is part of the screen and
+           the page is not. -->
+      ${picking ? `
+        <div class="gdlist">
+          <div class="gdlist-h">Active Godown</div>
+          ${places.map((p, i) => `<div class="gdlist-i${i === place ? ' on' : ''}">${esc(p.name)}</div>`).join('')}
+        </div>` : ''}
+    </div>
 
     <div class="mb-bar">
       <div class="mb-search"><span class="ico">${icons.search(11)}</span>Search Item, Item Code</div>
-      <div class="mb-abtn ghost" id="transfer-stock"><span class="ico">${icons.sync(11)}</span>Transfer Stock</div>
+      <div class="mb-abtn blue" id="transfer-stock"><span class="ico">${icons.sync(11)}</span>Transfer Stock</div>
     </div>
+    ${ticked ? '' : '<div class="gdtip">Select items to transfer stock</div>'}
 
     <div class="mb-head-row gdw-head-row">
-      <div class="mb-c nm">Item Name</div>
+      <div class="mb-c tick"><span class="gdbox"></span></div>
+      <div class="mb-c nm">Item name</div>
       <div class="mb-c code">Item Code</div>
-      ${places.map(p => `<div class="mb-c gdq">${esc(p.name)}</div>`).join('')}
+      <div class="mb-c gdq">Stock QTY</div>
+      <div class="mb-c gdq">Stock Value</div>
+      <div class="mb-c gdq">Selling Price</div>
     </div>
     <div class="mb-rows">
       ${items.map(row).join('')}
     </div>
-    <div class="gdw-count">Showing 1 to ${items.length} of ${items.length} items${
-      stockValue(data) ? '' : ''}</div>
   </div>
 
   ${pendingActions()}

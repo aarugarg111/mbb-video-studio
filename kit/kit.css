@@ -1978,32 +1978,34 @@
    called - see the note in screens/godown-stock.js. */
 .fpills.gdlocs .fp { width: 118px; box-sizing: border-box; justify-content: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; line-height: 36px; text-align: center; }
 
-/* Godown Management on a laptop, built to the product's own screenshots of
-   the page: cards across the top with a Transfer Stock arrow between them,
-   then one item table with a column per godown. */
-.gdw-cards { display: flex; align-items: stretch; gap: 7px; padding: 10px 14px 0; }
-.gdw-card { flex: 1; min-width: 0; padding: 8px 10px 9px; border: 1px solid var(--mbb-border); border-radius: 8px; background: var(--mbb-surface); }
-.gdw-card.on { border-color: var(--mbb-primary-light); background: var(--mbb-tint-100); }
-.gdw-head { display: flex; align-items: center; justify-content: space-between; }
-.gdw-ico { color: var(--mbb-primary); }
-.gdw-kind { padding: 1px 7px; border-radius: 999px; background: var(--mbb-tint-100); color: var(--mbb-primary); font-size: 7.5px; font-weight: 700; }
-.gdw-card.k1 .gdw-kind { background: var(--mbb-info); color: var(--mbb-surface); }
-.gdw-card.k2 .gdw-kind { background: var(--mbb-success-tint); color: var(--mbb-green); }
-.gdw-nm { margin-top: 5px; font-size: 10.5px; font-weight: 700; color: var(--mbb-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.gdw-at { margin-top: 2px; font-size: 8px; color: var(--mbb-ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.gdw-pills { display: flex; gap: 5px; margin-top: 7px; }
-.gdw-pill { flex: 1; min-width: 0; padding: 4px 6px; border-radius: 5px; background: var(--mbb-strip-grey); font-size: 7.5px; color: var(--mbb-ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.gdw-pill b { display: block; font-size: 9px; color: var(--mbb-ink); }
-.gdw-pill.val { background: var(--mbb-tint-100); }
-.gdw-arrow { flex: none; width: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 7.5px; line-height: 1.25; text-align: center; color: var(--mbb-ink-muted); }
-.gdw-arrow .ico { color: var(--mbb-primary); }
+/* Godown (Warehouse) on a laptop, built to the screen recording: one godown
+   chosen at the top, then that godown's stock in a table you tick. The card
+   layout this replaced came from a marketing render - see the note at the
+   head of screens/mbb-desktop-godowns.js. */
+.gdpick { position: relative; display: flex; align-items: center; gap: 10px; margin: 10px 14px 0; padding: 9px 11px; border: 1px solid var(--mbb-border); border-radius: 7px; background: var(--mbb-surface); }
+.gdsel { width: 168px; display: flex; align-items: center; gap: 8px; padding: 6px 9px; border: 1px solid var(--mbb-primary-light); border-radius: 5px; font-size: 10px; font-weight: 700; color: var(--mbb-ink); }
+.gdsel .grow { flex-grow: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gdmain { padding: 3px 9px; border-radius: 5px; background: var(--mbb-success-tint); color: var(--mbb-green); font-size: 9px; font-weight: 700; }
+.gdaddr { flex: 1; min-width: 0; font-size: 9px; color: var(--mbb-ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gdact { flex: none; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--mbb-border); border-radius: 5px; color: var(--mbb-ink-muted); }
+.gdact.del { color: var(--mbb-danger); }
 
-/* The item table under them: name, code, then one column per place. */
+/* The list the select drops, headed the way the app heads it. */
+.gdlist { position: absolute; left: 11px; top: calc(100% - 4px); width: 168px; z-index: 5; border-radius: 6px; background: var(--mbb-surface); box-shadow: 0 4px 14px var(--mbb-card-shadow); overflow: hidden; }
+.gdlist-h { padding: 7px 10px; background: var(--mbb-strip-grey); font-size: 9.5px; color: var(--mbb-ink-muted); }
+.gdlist-i { padding: 8px 10px; font-size: 10px; color: var(--mbb-ink); border-top: 1px solid var(--mbb-hairline); }
+.gdlist-i.on { font-weight: 700; }
+
+/* Transfer Stock acts on the ticked rows, and says so until there are any. */
+.mb-abtn.blue { border: 1px solid var(--mbb-info); background: var(--mbb-tint-100); color: var(--mbb-info); }
+.gdtip { margin: 6px 14px 0; padding: 5px 9px; border-radius: 5px; background: var(--mbb-ink); color: var(--mbb-surface); font-size: 9px; width: fit-content; margin-left: auto; margin-right: 76px; }
+
+.mb-c.tick { width: 26px; }
+.gdbox { display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; border: 1px solid var(--mbb-border); border-radius: 3px; color: var(--mbb-surface); }
+.gdbox.on { background: var(--mbb-primary); border-color: var(--mbb-primary); }
 .mb-head-row.gdw-head-row .mb-c, .mb-row.gdw-row .mb-c { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mb-c.code { width: 84px; }
-.mb-c.gdq { width: 104px; text-align: right; padding-right: 10px; }
-.mb-c.gdq.on { color: var(--mbb-primary); font-weight: 700; }
-.gdw-count { padding: 7px 14px 0; font-size: 8px; color: var(--mbb-ink-muted); }
+.mb-c.code { width: 92px; }
+.mb-c.gdq { width: 104px; text-align: right; padding-right: 12px; }
 
 /* Why a second location changes anything, on the form that creates one. */
 .itemform .gdnote { display: flex; align-items: flex-start; gap: 8px; margin: 20px 17px 0; padding: 10px 12px; border-radius: 6px; background: var(--mbb-tint-100); font-size: 10px; line-height: 1.5; color: var(--mbb-primary-deep); }
