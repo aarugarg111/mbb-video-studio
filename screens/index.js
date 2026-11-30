@@ -62,6 +62,8 @@ import * as mbbDesktopCreateGodown from './mbb-desktop-create-godown.js';
 import * as mbbDesktopStockTransfer from './mbb-desktop-stock-transfer.js';
 /* One party, opened: the ledger and the transactions behind a name. */
 import * as mbbDesktopParty from './mbb-desktop-party.js';
+/* The document the transporter carries. */
+import * as ewayBill from './eway-bill.js';
 
 export const SCREENS = {
   [home.name]: home,
@@ -78,6 +80,7 @@ export const SCREENS = {
   [mbbDesktopCreateGodown.name]: mbbDesktopCreateGodown,
   [mbbDesktopStockTransfer.name]: mbbDesktopStockTransfer,
   [mbbDesktopParty.name]: mbbDesktopParty,
+  [ewayBill.name]: ewayBill,
   [lowStock.name]: lowStock,
   [mbbDesktopLowStock.name]: mbbDesktopLowStock,
   [parties.name]: parties,

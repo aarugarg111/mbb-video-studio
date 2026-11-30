@@ -204,12 +204,16 @@ test('invoice-created shows the party and the final total', () => {
   assert.match(html, /₹280/);
 });
 
-/* Two screens are the app working, not the user working: the scan is read
- * and the result confirmed, and the clip moves on by itself. They are named
- * here so that a new screen with no targets still fails this test. */
+/* Screens with nothing to press. Two are the app working rather than the
+ * user working - the scan is read and the result confirmed, and the clip
+ * moves on by itself. The e-Way Bill is a document: it is carried and shown,
+ * not operated, and what it has instead of targets is places worth a
+ * close-up. They are named here so that a new screen with no targets still
+ * fails this test. */
 const PASSIVE = new Set([
   'scan-reading', 'scan-done',
-  'mbb-desktop-scan-reading', 'mbb-desktop-scan-done'
+  'mbb-desktop-scan-reading', 'mbb-desktop-scan-done',
+  'eway-bill'
 ]);
 
 test('every registered screen has at least one tap target', () => {

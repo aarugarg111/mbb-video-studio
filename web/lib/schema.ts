@@ -48,6 +48,8 @@ export const SCREENS = {
   'mbb-desktop-create-godown': ['godown-name', 'godown-address', 'godown-city', 'save'],
   /* One party, opened: the two tabs, the statement's three actions, and the
      rows themselves. */
+  /* A document, so nothing to press - but places worth a close-up. */
+  'eway-bill': [],
   'mbb-desktop-party': ['tab-transactions', 'tab-ledger', 'create-purchase-invoice',
     'download-excel', 'print-pdf', 'share',
     'row-0', 'row-1', 'row-2', 'led-0', 'led-1', 'led-2'],

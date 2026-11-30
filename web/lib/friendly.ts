@@ -63,6 +63,7 @@ const SCREEN_LABELS: Partial<Record<ScreenName, { name: string; blurb: string }>
   'mbb-desktop-reports': { name: 'Reports', blurb: 'Profit and loss' },
   'mbb-desktop-parties': { name: 'Customers', blurb: 'Who owes what' },
   'mbb-desktop-party': { name: 'One customer', blurb: 'Their ledger and every voucher' },
+  'eway-bill': { name: 'e-Way Bill', blurb: 'The document the lorry carries' },
   'mbb-desktop-items': { name: 'Items', blurb: 'Stock and prices' },
   'mbb-desktop-create-item': { name: 'Add an item', blurb: 'In a window over the list' },
   'mbb-desktop-create-party': { name: 'Add a customer', blurb: 'In a window over the list' },

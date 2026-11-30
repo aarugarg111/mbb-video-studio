@@ -98,6 +98,7 @@ const SHOTS = {
   'godown-stock': [WHOLESALE, 1.6, [T('loc-1', 0.4)]],
   'mbb-desktop-godowns': [WHOLESALE, 1.6, [T('godown-select', 0.4)]],
   'mbb-desktop-party': [WHOLESALE, 1.6, [T('tab-ledger', 0.4)]],
+  'eway-bill': [WHOLESALE, 1],
   'mbb-desktop-create-godown': [WHOLESALE, 1.6, [{ at: 0.3, do: 'type', target: 'godown-name', text: 'Transport Nagar Shed' }]],
   'mbb-desktop-stock-transfer': [WHOLESALE, 1.6, [T('transfer', 0.4)]],
   'scan-bills': [SHOP, 1],

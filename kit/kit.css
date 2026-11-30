@@ -1955,6 +1955,36 @@
 .ww-send { width: 22px; height: 22px; flex: none; border-radius: 999px; background: var(--wa-green); display: flex; align-items: center; justify-content: center; }
 .ww-send .ico { color: var(--wa-ground); }
 
+/* --- The e-Way Bill -----------------------------------------------------
+   The document the transporter carries, copied from the demo at 2:25. It is
+   a government form rather than an app screen, so it is typeset like one:
+   no cards, no radius, hairlines and numbered sections. */
+.ewbscreen { background: var(--mbb-strip-grey); display: flex; align-items: flex-start; justify-content: center; }
+/* Tight enough that all five sections fit the window. The first draft ran
+   past the bottom edge at section 4, which on camera is a document the
+   viewer never sees the end of. */
+.ewb { width: 572px; margin-top: 5px; padding: 8px 14px 10px; background: var(--mbb-surface); color: var(--mbb-ink); font-size: 6px; line-height: 1.32; box-shadow: 0 1px 6px var(--mbb-card-shadow); }
+.ewb-head { display: flex; align-items: flex-start; }
+.ewb-ttl { flex: 1; text-align: center; padding-left: 38px; font-size: 12px; font-weight: 500; letter-spacing: -0.2px; }
+.ewb-qr { width: 38px; height: 38px; background: var(--mbb-ink); }
+.ewb-sec { margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--mbb-ink); font-size: 7px; font-weight: 700; }
+.ewb-grid { display: flex; flex-wrap: wrap; gap: 3px 22px; margin-top: 5px; }
+.ewb-grid > div { min-width: 0; }
+.ewb-grid > div.wide { flex-basis: 100%; }
+.ewb-grid span { color: var(--mbb-ink-muted); }
+.ewb-addr { display: flex; gap: 14px; margin-top: 6px; }
+.ewb-addr > div { flex: 1; min-width: 0; }
+.ewb-k { font-weight: 700; margin-bottom: 3px; }
+.ewb-box { min-height: 30px; padding: 4px 6px; border: 1px solid var(--mbb-ink); }
+.ewb-box b { display: block; margin: 2px 0; font-size: 7.5px; }
+.ewb-tbl { width: 100%; margin-top: 6px; border-collapse: collapse; }
+.ewb-tbl th, .ewb-tbl td { padding: 2px 4px; border: 1px solid var(--mbb-ink); text-align: center; }
+.ewb-tbl th { font-weight: 700; }
+.ewb-tbl .l { text-align: left; }
+.ewb-tbl .r { text-align: right; }
+.ewb-sums { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 5px; }
+.ewb-bar { height: 12px; margin-top: 6px; background: repeating-linear-gradient(90deg, var(--mbb-ink) 0 1px, transparent 1px 3px, var(--mbb-ink) 3px 5px, transparent 5px 8px); }
+
 /* --- One party, opened -------------------------------------------------
    The page behind a name in the Parties list: the tabs, the four figures
    the ledger opens with, and the statement itself. Built from the product

@@ -28,6 +28,9 @@ test('every screen built before this one is unchanged', () => {
   assert.deepEqual(
     desktop.sort(),
     [
+      /* A document rather than a page of the app, but drawn in the laptop's
+         browser window all the same. */
+      'eway-bill',
       'mbb-desktop-create-godown',
       'mbb-desktop-create-invoice', 'mbb-desktop-create-item', 'mbb-desktop-create-party',
       'mbb-desktop-dashboard', 'mbb-desktop-godowns', 'mbb-desktop-invoice',
