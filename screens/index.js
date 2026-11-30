@@ -51,6 +51,15 @@ import * as mbbDesktopInvoice from './mbb-desktop-invoice.js';
 import * as mbbDesktopPurchase from './mbb-desktop-purchase.js';
 import * as salesList from './sales-list.js';
 import * as profitLoss from './profit-loss.js';
+/* Godown (Warehouse): multi-location stock, the feature a wholesaler asks
+   about first and the catalogue had nothing for. */
+import * as godowns from './godowns.js';
+import * as createGodown from './create-godown.js';
+import * as stockTransfer from './stock-transfer.js';
+import * as godownStock from './godown-stock.js';
+import * as mbbDesktopGodowns from './mbb-desktop-godowns.js';
+import * as mbbDesktopCreateGodown from './mbb-desktop-create-godown.js';
+import * as mbbDesktopStockTransfer from './mbb-desktop-stock-transfer.js';
 
 export const SCREENS = {
   [home.name]: home,
@@ -59,6 +68,13 @@ export const SCREENS = {
   [invoiceCreated.name]: invoiceCreated,
   [themeStore.name]: themeStore,
   [items.name]: items,
+  [godowns.name]: godowns,
+  [createGodown.name]: createGodown,
+  [stockTransfer.name]: stockTransfer,
+  [godownStock.name]: godownStock,
+  [mbbDesktopGodowns.name]: mbbDesktopGodowns,
+  [mbbDesktopCreateGodown.name]: mbbDesktopCreateGodown,
+  [mbbDesktopStockTransfer.name]: mbbDesktopStockTransfer,
   [lowStock.name]: lowStock,
   [mbbDesktopLowStock.name]: mbbDesktopLowStock,
   [parties.name]: parties,

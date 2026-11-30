@@ -55,6 +55,19 @@ const CASHFLO = {
   }
 };
 
+/* The wholesale side: bulk goods, kept in two places. */
+const WHOLESALE = {
+  ...SHOP,
+  business: { name: 'BALAJI TRADING COMPANY', gstin: '27ABCDE1234F1Z5', address: 'Transport Nagar, Nagpur' },
+  party: { name: 'SHREE KIRANA STORES', phone: '98765 43210', balance: 184000 },
+  godowns: [{ name: 'Transport Nagar Shed', address: 'Plot 14, Transport Nagar' }],
+  items: [
+    { name: 'SUGAR 50KG BAG', rate: 2400, qty: 10, gst: 5, unit: 'BAG', purchase: 2210, stock: 180 },
+    { name: 'REFINED OIL 15L TIN', rate: 1850, qty: 6, gst: 5, unit: 'TIN', purchase: 1690, stock: 96 },
+    { name: 'ATTA 50KG BAG', rate: 1650, qty: 8, gst: 5, unit: 'BAG', purchase: 1510, stock: 140 }
+  ]
+};
+
 const MOMOS = {
   ...SHOP,
   business: { name: 'JHANVI MOMOS CORNER' },
@@ -77,6 +90,15 @@ const SHOTS = {
   'items': [SHOP, 2.2, [T('low-stock')]],
   'create-item': [SHOP, 2.2, [{ at: 0.3, do: 'type', target: 'item-name', text: 'KAJU 500GM' }, T('batching', 1.2)]],
   'parties': [SHOP, 1],
+  /* Godown (Warehouse). The transfer is shown AFTER the tap, because the
+     confirmation is the half of that screen worth looking at. */
+  'godowns': [WHOLESALE, 1],
+  'create-godown': [WHOLESALE, 1.6, [{ at: 0.3, do: 'type', target: 'godown-name', text: 'Transport Nagar Shed' }]],
+  'stock-transfer': [WHOLESALE, 1.6, [T('transfer', 0.4)]],
+  'godown-stock': [WHOLESALE, 1.6, [T('loc-1', 0.4)]],
+  'mbb-desktop-godowns': [WHOLESALE, 1.6, [T('godown-row-1', 0.4)]],
+  'mbb-desktop-create-godown': [WHOLESALE, 1.6, [{ at: 0.3, do: 'type', target: 'godown-name', text: 'Transport Nagar Shed' }]],
+  'mbb-desktop-stock-transfer': [WHOLESALE, 1.6, [T('transfer', 0.4)]],
   'scan-bills': [SHOP, 1],
   'scan-camera': [SHOP, 1.2],
   'scan-reading': [SHOP, 1],

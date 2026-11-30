@@ -94,6 +94,13 @@ export function parse(text, catalogue, options = {}) {
     business: { name: '', ...(doc.business || {}) },
     party: { name: '', ...(doc.party || {}) },
     items: Array.isArray(doc.items) ? doc.items : [],
+    /* Where the stock is kept, for the Godown (Warehouse) screens. The app
+     * makes "Main Location" itself out of the business details when the
+     * feature is switched on, so a recipe names only the other places -
+     * a shed, a second shop, a cold store. Left out, the screens show the
+     * main location and one warehouse, which is the commonest shape and
+     * keeps a clip about transfers from having nowhere to transfer to. */
+    godowns: Array.isArray(doc.godowns) ? doc.godowns : [],
     /* The collections book, for myCashFlo clips. A script that says a figure
      * out loud - "market mein mera 52 lakh atka hai" - needs the screens to
      * show that figure, so a recipe may name the parties itself instead of
@@ -395,6 +402,41 @@ export function parse(text, catalogue, options = {}) {
 
   if (doc.items != null && !Array.isArray(doc.items)) {
     errors.push(`"items" must be a list, got ${typeof doc.items}.`);
+  }
+
+  if (doc.godowns != null && !Array.isArray(doc.godowns)) {
+    errors.push(`"godowns" must be a list, got ${typeof doc.godowns}.`);
+  } else {
+    /* The comma trap, again.
+     *
+     *   - { name: Transport Nagar Shed, address: Plot 14, Transport Nagar }
+     *
+     * YAML ends the address at the comma and reads the rest as two more
+     * keys, so the address arrives as "Plot 14" and the clip shows half an
+     * address with nothing said about it. The same mistake already cost a
+     * voice line half its sentence, which is why it is caught here rather
+     * than discovered in a render. */
+    const GODOWN_KEYS = new Set(['name', 'address', 'phone']);
+    for (const [i, place] of (recipe.godowns ?? []).entries()) {
+      const where = `godowns[${i}]`;
+      if (typeof place === 'string') continue;
+      if (place == null || typeof place !== 'object' || Array.isArray(place)) {
+        errors.push(`${where} must be a name, or a mapping with "name" and "address".`);
+        continue;
+      }
+      if (!String(place.name ?? '').trim()) {
+        errors.push(`${where} needs a "name" - it is what the screen calls the place.`);
+      }
+      const odd = Object.keys(place).filter(k => !GODOWN_KEYS.has(k));
+      if (odd.length) {
+        warnings.push(
+          `${where}: ${odd.map(k => JSON.stringify(k)).join(', ')} ` +
+          'is not something a godown has. An address with a comma in it has to be ' +
+          'quoted - "Plot 14, Transport Nagar" - or YAML reads the rest of the line ' +
+          'as more keys and the address arrives cut in half.'
+        );
+      }
+    }
   }
 
   if (!Array.isArray(doc.shots) || doc.shots.length === 0) {

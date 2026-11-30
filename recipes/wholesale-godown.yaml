@@ -1,0 +1,67 @@
+# Wholesale: stock kept in two places, and moved between them.
+#
+# The Godown (Warehouse) feature end to end, in the order myBillBook's own
+# feature page teaches it: see where the stock is, make the second location,
+# move goods into it, then count the shelf at one place.
+#
+# The shop, the goods and every figure are invented for the demonstration.
+video: wholesale-godown
+
+invoice:
+  number: 4418
+  theme: none
+
+business:
+  name: BALAJI TRADING COMPANY
+  gstin: 27ABCDE1234F1Z5
+  address: Transport Nagar, Nagpur, Maharashtra, 440016
+
+party:
+  name: SHREE KIRANA STORES
+  phone: 98765 43210
+  address: Itwari Market, Nagpur, Maharashtra, 440002
+
+# Where this wholesaler keeps stock. Main Location is the app's own, made
+# when the feature is switched on, so it is not written here.
+godowns:
+  # The address is QUOTED. Unquoted, the comma after "Plot 14" ends the
+  # value and YAML reads the rest of the line as two more keys - the address
+  # arrives as "Plot 14" and nobody is told.
+  - { name: Transport Nagar Shed, address: "Plot 14, Transport Nagar, Nagpur" }
+
+items:
+  - { name: SUGAR 50KG BAG,      rate: 2400, qty: 10, gst: 5, unit: BAG, purchase: 2210, stock: 180 }
+  - { name: REFINED OIL 15L TIN, rate: 1850, qty: 6,  gst: 5, unit: TIN, purchase: 1690, stock: 96 }
+  - { name: ATTA 50KG BAG,       rate: 1650, qty: 8,  gst: 5, unit: BAG, purchase: 1510, stock: 140 }
+  - { name: TOOR DAL 30KG BAG,   rate: 4200, qty: 4,  gst: 5, unit: BAG, purchase: 3950, stock: 62 }
+
+shots:
+  # What the business is worth and where it sits.
+  - screen: godowns
+    duration: 3.6
+    actions:
+      - { at: 2.2, do: tap, target: create-godown }
+
+  # The second location: a name and an address is the whole form.
+  - screen: create-godown
+    duration: 5.0
+    actions:
+      - { at: 0.4, do: tap, target: godown-name }
+      - { at: 1.0, do: type, target: godown-name, text: Transport Nagar Shed, duration: 1.6 }
+      - { at: 3.4, do: tap, target: save }
+
+  # The truck comes back and the books follow it.
+  - screen: stock-transfer
+    duration: 5.4
+    actions:
+      - { at: 1.0, do: tap, target: to-godown }
+      - { at: 2.2, do: tap, target: item-field }
+      - { at: 3.2, do: tap, target: quantity }
+      - { at: 4.2, do: tap, target: transfer }
+
+  # The payoff: the same shelf, counted at one place.
+  - screen: godown-stock
+    duration: 5.0
+    actions:
+      - { at: 1.6, do: tap, target: loc-1 }
+      - { at: 3.4, do: scroll, to: 180, duration: 1.2 }

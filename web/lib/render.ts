@@ -39,6 +39,12 @@ function paint(frame: any, recipe: any, viewport: HTMLElement, endcardRoot: HTML
     cashflo: recipe.cashflo,
     /* The dashboard tiles a recipe states outright. */
     dashboard: recipe.dashboard,
+    /* Where the stock is kept, for the Godown (Warehouse) screens. Listed
+       here as well as in the recipe: a key that is not in BOTH of these two
+       files reaches the screen in one renderer and not the other, and the
+       godown list quietly falls back to its defaults in the video while
+       looking right everywhere else. */
+    godowns: recipe.godowns,
     /* And the day's takings and what was left of them, for the same reason. */
     sales: recipe.sales
   };

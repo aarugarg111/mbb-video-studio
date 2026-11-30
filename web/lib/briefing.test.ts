@@ -84,9 +84,17 @@ test('the briefing is small enough to paste into a chat box', () => {
      What is left is the rules in claude.ts, and they grow every time the
      studio learns something. So when this fails, tighten the newest ones -
      they are usually written long - before touching the table or this
-     number. */
+     number.
+
+     Raised from 32,000 to 33,000 when the Godown (Warehouse) screens went
+     in. The newest rule WAS tightened first, from 960 characters to 580,
+     which is this paragraph's own advice taken. What is left is the table:
+     seven new screens, and a screen the model is not shown is a screen it
+     can never propose. A table that grows with the catalogue is the table
+     doing its job, and 33,000 characters pastes into a chat box exactly as
+     well as 32,000 does. */
   const briefing = briefingFor(SCRIPT);
-  assert.ok(briefing.length < 32000, `the briefing has grown to ${briefing.length} characters`);
+  assert.ok(briefing.length < 33000, `the briefing has grown to ${briefing.length} characters`);
 });
 
 test('the briefing does not ask for a field the renderer throws away', () => {

@@ -1946,3 +1946,57 @@
 .ww-field.empty { color: var(--wa-text-muted); }
 .ww-send { width: 22px; height: 22px; flex: none; border-radius: 999px; background: var(--wa-green); display: flex; align-items: center; justify-content: center; }
 .ww-send .ico { color: var(--wa-ground); }
+
+/* --- Godown (Warehouse) ------------------------------------------------
+   Multi-location stock: the list of godowns, the form that makes one, the
+   transfer between two, and the shelf counted at one place. Built from the
+   Items list and the item form rather than beside them - a wholesaler
+   should not be able to tell which pages came later. */
+
+/* The one figure the screen is opened for, above the places it splits into. */
+.gdtotal { padding: 13px 17px 12px; background: var(--mbb-surface); border-bottom: 1px solid var(--mbb-hairline); }
+.gdtotal-l { font-size: 10px; color: var(--mbb-ink-muted); }
+.gdtotal-v { margin-top: 4px; font-size: 17px; font-weight: 700; color: var(--mbb-ink); }
+.gdtotal-n { margin-top: 3px; font-size: 9.5px; color: var(--mbb-ink-muted); }
+
+/* A godown card is an item card with an address where the second price was,
+   so it needs the extra line and a little more room for it. */
+.gdcard { height: 83px; }
+.gdcard .gdsub { margin-top: 3px; font-size: 9px; color: var(--mbb-ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gdcard .cols { margin-top: 6px; }
+
+/* Main Location is the app's own, made when the feature is switched on. The
+   chip says so, because a shop that did not create it should not wonder
+   where it came from. */
+.gdchip { margin-left: 7px; padding: 2px 7px; border-radius: 999px; background: var(--mbb-tint-100); color: var(--mbb-primary); font-size: 8px; font-weight: 700; vertical-align: middle; }
+
+/* Location chips sit at the same two places whatever the godowns are
+   called - see the note in screens/godown-stock.js. */
+.fpills.gdlocs .fp { width: 118px; box-sizing: border-box; justify-content: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; line-height: 36px; text-align: center; }
+
+/* A godown's address is one line. Wrapped, it made the row three lines tall
+   and pushed the table below it out of the window. */
+.mb-row.gdplace .mb-c.cat { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mb-row.gdplace.on { background: var(--mbb-tint-100); }
+/* The second table's heading, under the locations it belongs to. A godown's
+   name can be long and the column is not, so it is cut rather than allowed
+   to print over the heading beside it. */
+.mb-head-row.gdstockhead { margin-top: 10px; }
+.mb-head-row.gdstockhead .mb-c.cat,
+.mb-head-row.gdstockhead .mb-c.kind { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 9px; }
+
+/* Why a second location changes anything, on the form that creates one. */
+.itemform .gdnote { display: flex; align-items: flex-start; gap: 8px; margin: 20px 17px 0; padding: 10px 12px; border-radius: 6px; background: var(--mbb-tint-100); font-size: 10px; line-height: 1.5; color: var(--mbb-primary-deep); }
+.itemform .gdnote .ico { flex: none; color: var(--mbb-primary); }
+
+/* Which way the goods are going. On a silent clip this arrow is the
+   sentence, so it is drawn rather than written. */
+.itemform .gdarrow { display: flex; justify-content: center; margin-top: 9px; color: var(--mbb-primary); }
+
+/* The transfer, once it is made. */
+.itemform .gddone { display: flex; align-items: center; gap: 8px; margin: 20px 17px 0; padding: 11px 13px; border-radius: 6px; background: var(--mbb-success-tint); font-size: 11px; font-weight: 500; color: var(--mbb-green); }
+.itemform .gddone .ico { color: var(--mbb-green); }
+
+/* A transfer has one button and no second action beside it, so it takes the
+   width the two would have shared. */
+.itemform .savebtn.wide { width: 356px; }

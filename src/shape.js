@@ -31,6 +31,13 @@ const ON_A_LAPTOP = {
   'wa-chat': 'wa-web',
   parties: 'mbb-desktop-parties',
   items: 'mbb-desktop-items',
+  /* Both of the phone's godown screens become the one laptop page: it shows
+     the locations AND what each holds in a single table, which is the whole
+     reason the laptop shape exists. */
+  godowns: 'mbb-desktop-godowns',
+  'godown-stock': 'mbb-desktop-godowns',
+  'create-godown': 'mbb-desktop-create-godown',
+  'stock-transfer': 'mbb-desktop-stock-transfer',
   /* A laptop has no separate low-stock page; it is the Items page with the
      filter on, which mbb-desktop-items already does from its own state. */
   'low-stock': 'mbb-desktop-low-stock',
@@ -60,6 +67,11 @@ const ON_A_PHONE = {
   'mbb-desktop-create-item': 'create-item',
   'mbb-desktop-parties': 'parties',
   'mbb-desktop-items': 'items',
+  /* Back the other way it is the list of places: a laptop clip recast to a
+     phone should open on where the stock is, not on one location's count. */
+  'mbb-desktop-godowns': 'godowns',
+  'mbb-desktop-create-godown': 'create-godown',
+  'mbb-desktop-stock-transfer': 'stock-transfer',
   'mbb-desktop-low-stock': 'low-stock',
   'mbb-desktop-create-invoice': 'create-invoice',
   'mbb-desktop-invoice': 'invoice-created',
