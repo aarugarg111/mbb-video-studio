@@ -64,6 +64,7 @@ import * as mbbDesktopStockTransfer from './mbb-desktop-stock-transfer.js';
 import * as mbbDesktopParty from './mbb-desktop-party.js';
 /* The document the transporter carries. */
 import * as ewayBill from './eway-bill.js';
+import * as eInvoice from './e-invoice.js';
 
 export const SCREENS = {
   [home.name]: home,
@@ -81,6 +82,7 @@ export const SCREENS = {
   [mbbDesktopStockTransfer.name]: mbbDesktopStockTransfer,
   [mbbDesktopParty.name]: mbbDesktopParty,
   [ewayBill.name]: ewayBill,
+  [eInvoice.name]: eInvoice,
   [lowStock.name]: lowStock,
   [mbbDesktopLowStock.name]: mbbDesktopLowStock,
   [parties.name]: parties,

@@ -213,7 +213,7 @@ test('invoice-created shows the party and the final total', () => {
 const PASSIVE = new Set([
   'scan-reading', 'scan-done',
   'mbb-desktop-scan-reading', 'mbb-desktop-scan-done',
-  'eway-bill'
+  'eway-bill', 'e-invoice'
 ]);
 
 test('every registered screen has at least one tap target', () => {

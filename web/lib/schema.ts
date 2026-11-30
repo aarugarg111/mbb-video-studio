@@ -50,6 +50,7 @@ export const SCREENS = {
      rows themselves. */
   /* A document, so nothing to press - but places worth a close-up. */
   'eway-bill': [],
+  'e-invoice': [],
   'mbb-desktop-party': ['tab-transactions', 'tab-ledger', 'create-purchase-invoice',
     'download-excel', 'print-pdf', 'share',
     'row-0', 'row-1', 'row-2', 'led-0', 'led-1', 'led-2'],
