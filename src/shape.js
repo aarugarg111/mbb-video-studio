@@ -12,6 +12,8 @@
  * one recast afterwards.
  */
 
+import { placedSay } from './say.js';
+
 /* Which laptop screen stands in for which phone screen. Two phone screens can
  * share one laptop screen: a laptop shows the form and the items at once, so
  * create-bill and create-invoice are the same page on a wider screen. */
@@ -210,8 +212,14 @@ export function joinRepeats(shots) {
        * was simply newer than this function, and nothing here was watching
        * for a field it had never heard of. */
       last.say = [
-        ...(last.say ?? []),
-        ...(shot.say ?? []).map(s => ({ ...s, at: Number((Number(s.at) + offset).toFixed(3)) }))
+        /* Placed on both sides before the lengths change, because a line
+           that was never given a time is spread across its shot - and the
+           shot is about to become longer. */
+        ...placedSay(last.say, offset),
+        ...placedSay(shot.say, shot.duration).map(s => (
+          typeof s === 'object' && s !== null && typeof s.text === 'string'
+            ? { ...s, at: Number((s.at + offset).toFixed(3)) }
+            : s))
       ];
       last.duration = Number((last.duration + shot.duration).toFixed(3));
     } else {

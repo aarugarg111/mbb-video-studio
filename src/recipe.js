@@ -12,6 +12,7 @@ import { TRADES } from './shelves.js';
 import { ASPECTS, DEFAULT_ASPECT, aspectNamed } from './aspect.js';
 import { deviceOf } from './device.js';
 import { foldLaptopShare, joinRepeats } from './shape.js';
+import { sayTextOf, sayAtOf } from './say.js';
 import { SCREENS } from '../screens/index.js';
 import { itemsFor, lowStockItems } from '../screens/items.js';
 
@@ -46,7 +47,7 @@ const MIN_ACTION_GAP_SECONDS = 0.6;
 /* How long after a cut a narrator starts talking. Speaking across the cut
  * itself means the first word lands while the viewer is still taking in a new
  * screen, and it is the word that says which screen it is. */
-const SAY_LEAD = 0.4;
+
 
 /* Themes the recipe may name. 'none', 'warm' and the sixteen festive slugs are built in; the CLI adds the
  * PNG names it finds in kit/themes. Kept as a parameter so this file stays
@@ -655,7 +656,7 @@ export function parse(text, catalogue, options = {}) {
       const raw = Array.isArray(shot.say) ? shot.say : [shot.say];
       raw.forEach((line, k) => {
         const at = `${where}, say ${k + 1}`;
-        const text = typeof line === 'string' ? line : line?.text;
+        const text = sayTextOf(line);
         if (typeof text !== 'string' || text.trim() === '') {
           errors.push(`${at}: needs words to say, got ${JSON.stringify(line)}.`);
           return;
@@ -687,9 +688,7 @@ export function parse(text, catalogue, options = {}) {
          * the start: a voice is not a caption and two sentences at once is
          * nothing anybody can follow. SAY_LEAD keeps the first one off the
          * cut itself. */
-        const placed = typeof line === 'string' || line.at == null
-          ? SAY_LEAD + k * ((duration - SAY_LEAD) / Math.max(1, raw.length))
-          : Number(line.at);
+        const placed = sayAtOf(line, k, raw.length, duration);
 
         if (!Number.isFinite(placed) || placed < 0) {
           errors.push(`${at}: "at" must be a number of seconds, zero or more, got ${JSON.stringify(line.at)}.`);

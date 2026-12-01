@@ -409,3 +409,51 @@ test('two shots of one screen become one, so a menu outlives the cut', async () 
   const whatsapp = SCREENS['mbb-desktop-invoice'].targets['share-whatsapp'];
   assert.deepEqual({ x: ring.x, y: ring.y }, whatsapp, 'and it is on the WhatsApp row');
 });
+
+/* The fault the studio showed on screen: "shot 1, say 2: needs words to say,
+ * got {"0":"—","1":" ","2":"a",...,"at":null}".
+ *
+ * A spoken line may be written as a plain string - that is the form the
+ * briefing teaches and the form the model writes. Joining two shots of one
+ * screen spread every line as if it were a mapping, so a string became an
+ * object of its own letters and its "at" became NaN, which JSON prints as
+ * null. The validator then refused the whole recipe, naming a line the author
+ * had written perfectly well. Nothing was wrong with the script.
+ *
+ * A joined line is PLACED, not merely carried: once two shots are one, an
+ * unplaced line would be spread across the combined length and drift away
+ * from the screen it belongs to. */
+test('plain spoken lines survive two shots of one screen being joined', async () => {
+  const { joinRepeats } = await import('../src/shape.js');
+
+  const joined = joinRepeats([
+    { screen: 'mbb-desktop-godowns', duration: 4, say: ['Godown select karo', 'Stock saamne'] },
+    { screen: 'mbb-desktop-godowns', duration: 3, say: [{ at: 1, text: 'Transfer Stock dabao' }] }
+  ]);
+
+  assert.equal(joined.length, 1, 'one screen, one shot');
+  assert.equal(joined[0].duration, 7);
+
+  const said = joined[0].say;
+  assert.deepEqual(said.map(s => s.text),
+    ['Godown select karo', 'Stock saamne', 'Transfer Stock dabao'],
+    'every line still has its words');
+  assert.ok(said.every(s => Number.isFinite(s.at)),
+    `every line still has a time, got ${JSON.stringify(said)}`);
+
+  /* In order, inside the joined shot, and the placed one moved along by the
+     first shot's length so it still lands where it was written to. */
+  assert.deepEqual(said.map(s => s.at), [0.4, 2.2, 5]);
+});
+
+test('a joined shot says nothing the author did not write', async () => {
+  const { joinRepeats } = await import('../src/shape.js');
+
+  const joined = joinRepeats([
+    { screen: 'home', duration: 2 },
+    { screen: 'home', duration: 2, say: ['Yahan tap karo'] }
+  ]);
+
+  assert.deepEqual(joined[0].say.map(s => s.text), ['Yahan tap karo']);
+  assert.equal(joined[0].say[0].at, 2.4, "the lone line keeps the second shot's lead-in");
+});
