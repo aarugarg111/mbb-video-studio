@@ -2232,3 +2232,36 @@
 /* A transfer has one button and no second action beside it, so it takes the
    width the two would have shared. */
 .itemform .savebtn.wide { width: 356px; }
+
+/* ---- Create Sales Invoice: the Invoice Details panel -------------------
+   COPIED from the product demo at 1:20 (switch off) and 1:22 (switch on).
+   It stands where "Sales Invoice No. / Date" used to, on the right of the
+   party row, and it is wider than they were because the switched-on state
+   puts four fields in it two by two. */
+.mb-invd { flex: none; width: 212px; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--dsk-rule); }
+.mb-invd-top { display: flex; align-items: center; gap: 5px; }
+.mb-invd-k { font-size: 8px; color: var(--dsk-muted); }
+.mb-invd-lbl { font-size: 8px; }
+.mb-invd-sw { display: flex; align-items: center; gap: 5px; }
+.mb-invd-top .grow { flex: 1; }
+/* The switch itself. Off is a grey track with the knob at the left; on is
+   the product's own blue with the knob at the right. */
+.mb-switch { flex: none; width: 18px; height: 10px; border-radius: 5px; background: var(--dsk-rule); position: relative; }
+.mb-switch i { position: absolute; top: 1.5px; left: 1.5px; width: 7px; height: 7px; border-radius: 50%; background: var(--dsk-panel); }
+.mb-switch.on { background: var(--dsk-blue); }
+.mb-switch.on i { left: auto; right: 1.5px; }
+.mb-invd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 5px; }
+.mb-invd-grid.three { grid-template-columns: 1fr 0.74fr 1.05fr; }
+/* Three labels across 212px: "Sales Invoice Date" wrapped to two lines and
+   pushed the date under itself. One line, clipped, like the app. */
+.mb-invd-grid .mb-field-k { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mb-invd-grid .mb-field-v { white-space: nowrap; }
+.mb-invd-grid .mb-field { padding: 3px 5px; min-width: 0; }
+.mb-invd-grid .mb-field-v { display: flex; align-items: center; gap: 4px; font-size: 9px; }
+.mb-invd-unit { margin-left: auto; display: flex; align-items: center; gap: 3px; color: var(--dsk-muted); }
+.mb-invd-note { margin-top: 4px; font-size: 7px; color: var(--dsk-muted); }
+.mb-invd-box { margin-top: 4px; display: flex; gap: 4px; padding: 4px 5px; border-radius: 6px; background: var(--dsk-part-bg); color: var(--dsk-part); font-size: 6.5px; line-height: 1.3; }
+.mb-invd-box .ico { flex: none; }
+/* The dashed full-width button under the three fields, which the switched-on
+   state replaces. */
+.mb-duedate { margin-top: 6px; padding: 7px; border-radius: 6px; border: 1px dashed var(--dsk-link-edge); text-align: center; color: var(--dsk-link); font-size: 8.5px; }

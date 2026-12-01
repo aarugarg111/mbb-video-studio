@@ -175,7 +175,11 @@ await page.goto(`${origin}/stage/index.html`, { waitUntil: 'load' });
 await page.waitForFunction(() => typeof window.setTime === 'function');
 
 const made = [];
+/* Any names on the command line render just those screens, so a screen being
+   worked on can be looked at in a second instead of in a minute. */
+const only = process.argv.slice(2);
 for (const name of Object.keys(catalogue())) {
+  if (only.length && !only.includes(name)) continue;
   const [data, at, actions] = SHOTS[name] ?? [SHOP, 1];
   const recipe = { ...data, shots: [{ screen: name, duration: 14, actions: actions ?? [] }] };
 
