@@ -425,6 +425,10 @@
   --dsk-link-edge: #BFCCE8;  /* the e-document buttons' outline   */
   --dsk-unpaid-bg: #FBEDEE;
   --dsk-paid-bg:   #EDF4EE;
+  /* Part-paid. A third state the studio had no colour for, SAMPLED from the
+     wholesale demo's sales list at 2:10. */
+  --dsk-part-bg:   #FDF4DC;
+  --dsk-part:      #9A6A05;
 }
 
 /* myCashFlo on a laptop. */

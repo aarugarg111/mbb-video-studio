@@ -112,7 +112,11 @@ export const SCREENS = {
   /* The laptop counterparts of the phone's dashboard and sales list. Same
      flow, wider interface - a laptop clip starts where a phone clip starts. */
   'mbb-desktop-dashboard': ['create-sales-invoice', 'to-collect', 'to-pay', 'transactions', 'collections'],
-  'mbb-desktop-sales-list': ['new-bill', 'create-sales-invoice', 'bill-row-0', 'change-range', 'total-sales'],
+  /* 'select-all' ticks every row and 'tick-0' ticks the first, which is what
+     gives 'bulk-actions' something to act on: the menu is worth opening only
+     over a list with rows chosen. */
+  'mbb-desktop-sales-list': ['new-bill', 'create-sales-invoice', 'bill-row-0', 'change-range', 'total-sales',
+    'bulk-actions', 'select-all', 'tick-0'],
   'mbb-desktop-report-list': ['create-sales-invoice', 'ca-sharing', 'open-balance-sheet', 'open-profit-loss', 'open-low-stock'],
   'mbb-desktop-reports': ['create-sales-invoice', 'change-range', 'email-excel', 'excel', 'print-pdf', 'net-profit', 'pick-range'],
   'mbb-desktop-create-item': ['item-name', 'hsn', 'tab-stock', 'batching', 'save'],
@@ -131,11 +135,11 @@ export const SCREENS = {
      Invoice pill is on the phone. */
   'mbb-desktop-parties': ['create-sales-invoice', 'create-party', 'to-collect', 'party-row-0', 'reports'],
   'mbb-desktop-items': ['create-sales-invoice', 'create-item', 'low-stock',
-    'item-row-0', 'item-row-1', 'item-row-2', 'item-row-3', 'item-row-4', 'bulk-actions'],
+    'item-row-0', 'item-row-1', 'item-row-2', 'item-row-3', 'item-row-4', 'bulk-actions', 'select-all'],
   /* The same laptop page already filtered, so picking 'a laptop' does not
      quietly change what the clip is about. */
   'mbb-desktop-low-stock': ['create-sales-invoice', 'create-item', 'low-stock',
-    'item-row-0', 'item-row-1', 'item-row-2', 'item-row-3', 'item-row-4', 'bulk-actions'],
+    'item-row-0', 'item-row-1', 'item-row-2', 'item-row-3', 'item-row-4', 'bulk-actions', 'select-all'],
   /* The billing flow itself: open the catalogue, search it, add lines, put
      them on the bill, save. The same beats as the phone's create-invoice. */
   'mbb-desktop-create-invoice': ['add-item', 'item-search', 'add-item-0', 'add-item-1', 'add-to-bill', 'save', 'add-party', 'upload', 'proceed'],

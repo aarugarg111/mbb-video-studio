@@ -74,7 +74,7 @@ export function render(data, state) {
 
   const row = (item, i) => `
     <div class="mb-row gdw-row" id="item-row-${i}">
-      <div class="mb-c tick"><span class="gdbox${ticked && i === 0 ? ' on' : ''}">${ticked && i === 0 ? icons.check(9) : ''}</span></div>
+      <div class="mb-c tick"><span class="tickbox${ticked && i === 0 ? ' on' : ''}">${ticked && i === 0 ? icons.check(9) : ''}</span></div>
       <div class="mb-c nm">${esc(item.name)}</div>
       <div class="mb-c code">${esc(codeFor(item, i))}</div>
       <div class="mb-c gdq">${atPlace(item, place).toFixed(0)} ${esc(item.unit || 'PCS')}</div>
@@ -121,7 +121,7 @@ export function render(data, state) {
     ${ticked ? '' : '<div class="gdtip">Select items to transfer stock</div>'}
 
     <div class="mb-head-row gdw-head-row">
-      <div class="mb-c tick"><span class="gdbox"></span></div>
+      <div class="mb-c tick"><span class="tickbox"></span></div>
       <div class="mb-c nm">Item name</div>
       <div class="mb-c code">Item Code</div>
       <div class="mb-c gdq">Stock QTY</div>

@@ -1,7 +1,7 @@
 import { esc } from '../src/esc.js';
 import { icons } from '../src/icons.js';
 import { formatINR } from '../src/money.js';
-import { salesOf } from './sales-list.js';
+import { salesOf, statusOf, dueOf } from './sales-list.js';
 import { sidebar, topActions, pendingActions } from './mbb-desktop-chrome.js';
 
 export const name = 'mbb-desktop-sales-list';
@@ -15,11 +15,40 @@ export const name = 'mbb-desktop-sales-list';
  * The day itself is salesOf() - the same day the phone's list shows and the
  * Profit and Loss report adds up - so the three screens cannot disagree about
  * what was sold.
+ *
+ * BULK ACTIONS added from the product demo in Downloads, "Billing Software
+ * for Wholesalers - Product Demo (Long Form)", at 2:10, read off the 4K
+ * frame rather than remembered:
+ *
+ *   - A CHECKBOX on every row and one in the header, which is what makes the
+ *     Bulk Actions button mean anything. Without it the studio had the button
+ *     and nothing to press it on.
+ *   - Bulk Actions is a DROPDOWN. Open, it holds one item: Bulk Download.
+ *   - Status has a third state, Partially Paid, in amber, and the Amount cell
+ *     carries what is still owed on a second line: "(Rs 1,000 unpaid)".
+ *   - Due In is written out - "Due Today", "Due Tomorrow", "Overdue by 1
+ *     days" in red - where this screen used to print "1d".
+ *   - A clock and "Automated Bill" beside the status on bills the shop did
+ *     not type by hand, and a red dot on the row menu.
+ *
+ * NOT COPIED: the black tooltip reading "Easily perform bulk actions on all
+ * your vouchers" that sits beside the button in the recording. It may be the
+ * app's own coach-mark or the video's annotation, and the frame cannot settle
+ * which. A caption the app never shows would be worse than a missing one.
+ *
+ * The Automated Bill tag is opt-in, through sales.automated, because it says
+ * something true about a business - that its recurring bills write
+ * themselves. Printing it on every shop's list would be decoration.
  */
 export const device = 'desktop';
 export const url = 'mybillbook.in/app/home/vouchers/sales_invoice';
 
-export const focus = { x: 423, y: 203 };
+/* The table is nine columns wide now - a date at one end and a status at the
+ * other - so the camera is told to keep all of it across the picture. Without
+ * `fit` the push-in that fills a Reel took the status off the right-hand end,
+ * which is the column the whole screen is about. 580 is the table's measured
+ * width; 419 is its measured middle. */
+export const focus = { x: 419, y: 203, fit: 580 };
 
 /* Coordinates are in the desktop's 720x405 space and are MEASURED. */
 export const targets = {
@@ -28,17 +57,38 @@ export const targets = {
    * button keeps its own name; two elements cannot share an id. */
   'new-bill': { x: 656, y: 118 },
   'create-sales-invoice': { x: 63, y: 45 },
-  'bill-row-0': { x: 423, y: 186 },
-  'change-range': { x: 215, y: 118 },
-  'total-sales': { x: 207, y: 70 }
+  'bill-row-0': { x: 423, y: 197 },
+  'change-range': { x: 447, y: 117 },
+  'total-sales': { x: 207, y: 70 },
+  'bulk-actions': { x: 549, y: 118 },
+  'select-all': { x: 156, y: 156 },
+  'tick-0': { x: 156, y: 197 }
 };
 
-/* What fits above the floating pill in a 16:9 window. */
-const ROWS = 6;
+/* Opening the menu, and ticking the rows it would act on. */
+export const tapEffects = {
+  'bulk-actions': { bulk: 1 },
+  'select-all': { ticked: 2 },
+  'tick-0': { ticked: 1 }
+};
+
+/* The menu drops over the table, so the ring finishes on the button. */
+export const dismisses = ['bulk-actions'];
+
+/* What fits above the floating pill in a 16:9 window. Five, not six: an
+ * unpaid row is two lines tall now that it says what is still owed. */
+const ROWS = 5;
 
 export function render(data, state) {
   const day = salesOf(data);
   const rows = day.bills.slice(0, ROWS);
+  const bulk = Number(state?.bulk ?? 0) > 0;
+  /* 1 = the first row is ticked, 2 = the header's box ticked them all. Two
+     steps of one number rather than two flags, because a tap can only set
+     one value and "all" has to beat "one". */
+  const ticked = Number(state?.ticked ?? 0);
+  const allTicked = ticked >= 2;
+  const automated = Boolean(data?.sales?.automated);
   const paid = day.bills.filter(b => b.paid).reduce((t, b) => t + b.amount, 0);
   const unpaid = day.total - paid;
 
@@ -48,18 +98,35 @@ export function render(data, state) {
       <div class="mb-stat-v">${value}</div>
     </div>`;
 
-  const row = (b, i) => `
-    <div class="mb-row" ${i === 0 ? 'id="bill-row-0"' : ''}>
+  const row = (b, i) => {
+    const st = statusOf(b);
+    const due = dueOf(b);
+    /* Ticking happens to the first row, or to every row from the header -
+       which is what select-all means. Either way the menu above has
+       something to act on. */
+    const on = ticked >= 1 && (allTicked || i === 0);
+    return `
+    <div class="mb-row sl-dsk-row" ${i === 0 ? 'id="bill-row-0"' : ''}>
+      <div class="mb-c tick" ${i === 0 ? 'id="tick-0"' : ''}>
+        <span class="tickbox${on ? ' on' : ''}">${on ? icons.check(9) : ''}</span>
+      </div>
       <div class="mb-c date">${esc(b.when)} 2026</div>
       <div class="mb-c no">${b.no}</div>
       <div class="mb-c nm">${esc(b.party)}</div>
-      <div class="mb-c due">${b.overdue ? b.overdue + 'd' : '-'}</div>
-      <div class="mb-c bal">${formatINR(b.amount)}</div>
-      <div class="mb-c status">
-        <span class="mb-pill ${b.paid ? 'paid' : 'unpaid'}">${b.paid ? 'Paid' : 'Unpaid'}</span>
+      <div class="mb-c due${due.late ? ' late' : ''}">${esc(due.label)}</div>
+      <div class="mb-c bal">
+        <div>${formatINR(b.amount)}</div>
+        ${st.unpaid > 0 && st.key === 'part'
+          ? `<div class="mb-owed">(${formatINR(st.unpaid)} unpaid)</div>` : ''}
       </div>
-      <div class="mb-c menu"><span class="ico">${icons.more(11)}</span></div>
+      <div class="mb-c status">
+        <span class="mb-pill ${st.key}">${esc(st.label)}</span>
+      </div>
+      <div class="mb-c auto">${automated && i > 0
+        ? `<span class="ico">${icons.clock(9)}</span>Automated Bill` : ''}</div>
+      <div class="mb-c menu"><span class="ico">${icons.more(11)}</span><span class="mb-newdot"></span></div>
     </div>`;
+  };
 
   const sortable = label => `${esc(label)} <span class="ico mb-sort">${icons.sliders(8)}</span>`;
 
@@ -81,21 +148,37 @@ export function render(data, state) {
     </div>
 
     <div class="mb-bar">
-      <span class="mb-icobtn square">${icons.search(11)}</span>
+      <div class="mb-search"><span class="ico">${icons.search(11)}</span>Search by Invoice No. &amp; Party</div>
       <div class="mb-select" id="change-range">
         <span class="ico">${icons.calendar(10)}</span>Last 365 Days
       </div>
-      <div class="mb-abtn ghost"><span class="ico">${icons.sliders(10)}</span>Bulk Actions <span class="ico mb-chev">${icons.chevDown(9)}</span></div>
+      <!-- The menu hangs off the button, not off the screen: positioned
+           against the whole screen it would land under the rail, because the
+           rail is part of the screen and the page is not. -->
+      <div class="mb-bulk">
+        <div class="mb-abtn ghost" id="bulk-actions"><span class="ico">${icons.sliders(10)}</span>Bulk Actions <span class="ico mb-chev">${icons.chevDown(9)}</span></div>
+        ${bulk ? `
+          <div class="mb-menu">
+            <div class="mb-menu-i"><span class="ico">${icons.download(10)}</span>Bulk Download</div>
+          </div>` : ''}
+      </div>
       <div class="mb-abtn primary" id="new-bill">Create Sales Invoice</div>
     </div>
 
-    <div class="mb-head-row">
+    <div class="mb-head-row sl-dsk-row">
+      <div class="mb-c tick" id="select-all">
+        <span class="tickbox${allTicked ? ' on' : ''}">${allTicked ? icons.check(9) : ''}</span>
+      </div>
       <div class="mb-c date">${sortable('Date')}</div>
-      <div class="mb-c no">Invoice Number</div>
+      <!-- "Invoice Number" in full, as the app writes it, does not fit the
+           column at this size; the app's own column is far wider than this
+           one can be beside eight others. -->
+      <div class="mb-c no">Invoice No.</div>
       <div class="mb-c nm">Party Name</div>
       <div class="mb-c due">Due In</div>
       <div class="mb-c bal">${sortable('Amount')}</div>
       <div class="mb-c status">Status</div>
+      <div class="mb-c auto"></div>
       <div class="mb-c menu"></div>
     </div>
     <div class="mb-rows">${rows.map(row).join('')}</div>

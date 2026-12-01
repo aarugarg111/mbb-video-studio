@@ -75,13 +75,53 @@ function dayOf(data) {
 const DAY = [
   { qty: 5, paid: true, when: '13 Oct' },
   { qty: 3, paid: true, when: '13 Oct' },
-  { qty: 6, paid: false, when: '12 Oct', overdue: 1 },
+  /* Part-paid. The demo's list has such a row and until now the studio could
+     only show a bill as Paid or Unpaid, which is not how a wholesaler's book
+     looks. The share is a FRACTION, not a figure, so it still holds when the
+     recipe sells at its own prices.
+     It rides on the row that was ALREADY unpaid rather than on a paid one,
+     because an unpaid card carries two action buttons and a paid card does
+     not: turning a paid row part-paid made every card below it 35px taller
+     and moved a measured tap off its button. A coordinate must not depend on
+     who has paid. */
+  { qty: 6, paid: false, when: '12 Oct', overdue: 1, part: 0.58 },
   { qty: 2, paid: true, when: '12 Oct' },
   { qty: 4, paid: true, when: '11 Oct' },
   { qty: 1, paid: true, when: '11 Oct' },
   { qty: 3, paid: true, when: '10 Oct' },
   { qty: 2, paid: true, when: '10 Oct' }
 ];
+
+/* What a bill's status pill says, and what is still owed on it.
+ *
+ * Shared by the phone's cards and the laptop's table on purpose: the two
+ * screens are the same list in two interfaces, and a bill that reads
+ * "Partially Paid" on one and "Unpaid" on the other is the studio arguing
+ * with itself inside one clip. */
+export function statusOf(bill) {
+  const amount = Number(bill?.amount ?? 0);
+  if (bill?.paid) return { key: 'paid', label: 'Paid', unpaid: 0 };
+  const share = Number(bill?.part ?? 0);
+  const got = share > 0 && share < 1 ? Math.round(amount * share) : 0;
+  const unpaid = Math.max(0, amount - got);
+  return got > 0
+    ? { key: 'part', label: 'Partially Paid', unpaid }
+    : { key: 'unpaid', label: 'Unpaid', unpaid };
+}
+
+/* The Due In column, in the app's own words.
+ *
+ * "Overdue by 1 days" is what myBillBook prints - the plural is the app's,
+ * and correcting it here would make the studio's screen the odd one out. */
+export function dueOf(bill) {
+  const over = Number(bill?.overdue ?? 0);
+  if (over > 0) return { label: `Overdue by ${over} days`, late: true };
+  const due = Number(bill?.due);
+  if (!Number.isFinite(due)) return { label: '-', late: false };
+  if (due <= 0) return { label: 'Due Today', late: false };
+  if (due === 1) return { label: 'Due Tomorrow', late: false };
+  return { label: `Due in ${due} days`, late: false };
+}
 
 /* What the shop sells, and therefore what every bill on this list is for. */
 export function salesOf(data) {
@@ -223,7 +263,7 @@ export function render(data, state) {
              day IS 22 Oct. The note belongs to the older dates it came
              with. -->
         <div class="sl-when">${esc(today ? on.short : b.when)}${b.overdue && !today ? `<span class="sl-dot">&#183;</span><span class="sl-late">${b.overdue} day(s) overdue</span>` : ''}</div>
-        <span class="sl-pill ${b.paid ? 'paid' : 'unpaid'}">${b.paid ? 'Paid' : 'Unpaid'}</span>
+        <span class="sl-pill ${statusOf(b).key}">${statusOf(b).label}</span>
       </div>
       ${b.paid ? '' : `
         <div class="sl-actions">

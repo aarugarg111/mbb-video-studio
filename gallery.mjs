@@ -62,11 +62,15 @@ const WHOLESALE = {
   party: { name: 'SHREE KIRANA STORES', phone: '98765 43210', balance: 184000 },
   godowns: [{ name: 'Transport Nagar Shed', address: 'Plot 14, Transport Nagar' }],
   items: [
-    { name: 'SUGAR 50KG BAG', rate: 2400, qty: 10, gst: 5, unit: 'BAG', purchase: 2210, stock: 180 },
-    { name: 'REFINED OIL 15L TIN', rate: 1850, qty: 6, gst: 5, unit: 'TIN', purchase: 1690, stock: 96 },
-    { name: 'ATTA 50KG BAG', rate: 1650, qty: 8, gst: 5, unit: 'BAG', purchase: 1510, stock: 140 }
+    { name: 'SUGAR 50KG BAG', rate: 2400, qty: 10, gst: 5, unit: 'BAG', purchase: 2210, stock: 180, category: 'Staples' },
+    { name: 'REFINED OIL 15L TIN', rate: 1850, qty: 6, gst: 5, unit: 'TIN', purchase: 1690, stock: 96, category: 'Staples' },
+    { name: 'ATTA 50KG BAG', rate: 1650, qty: 8, gst: 5, unit: 'BAG', purchase: 1510, stock: 140, category: 'Staples' }
   ]
 };
+
+/* The same wholesaler, with the recurring bills the demo's shop has: that is
+   what puts "Automated Bill" on the sales list. */
+const WHOLESALE_AUTO = { ...WHOLESALE, sales: { automated: true } };
 
 const MOMOS = {
   ...SHOP,
@@ -98,6 +102,7 @@ const SHOTS = {
   'godown-stock': [WHOLESALE, 1.6, [T('loc-1', 0.4)]],
   'mbb-desktop-godowns': [WHOLESALE, 1.6, [T('godown-select', 0.4)]],
   'mbb-desktop-party': [WHOLESALE, 1.6, [T('tab-ledger', 0.4)]],
+  'mbb-desktop-sales-list': [WHOLESALE_AUTO, 2.2, [T('select-all', 0.3), T('bulk-actions', 1.2)]],
   'eway-bill': [WHOLESALE, 1],
   'e-invoice': [WHOLESALE, 1],
   'mbb-desktop-create-godown': [WHOLESALE, 1.6, [{ at: 0.3, do: 'type', target: 'godown-name', text: 'Transport Nagar Shed' }]],
@@ -123,7 +128,7 @@ const SHOTS = {
   'tally-receivables': [CASHFLO, 1],
   'mcf-desktop': [CASHFLO, 2.2, [T('setup-automation')]],
   'mbb-desktop-parties': [SHOP, 1],
-  'mbb-desktop-items': [SHOP, 1],
+  'mbb-desktop-items': [WHOLESALE, 2.2, [T('select-all', 0.4)]],
   'mbb-desktop-create-invoice': [SHOP, 2.2, [T('upload')]],
   /* Record Payment is this screen's payoff - Unpaid becomes Paid - and the
      two compliance buttons beside it now work too; the IRN beat is

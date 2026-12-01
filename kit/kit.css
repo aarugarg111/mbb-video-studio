@@ -1259,6 +1259,7 @@
 .sl-pill { padding: 4px 11px; border-radius: 7px; font-size: 10px; font-weight: 600; }
 .sl-pill.paid { border: 1px solid var(--mbb-paid-border); color: var(--mbb-paid-ink); }
 .sl-pill.unpaid { background: var(--mbb-unpaid); color: var(--mbb-surface); }
+.sl-pill.part { background: var(--mbb-warning-tint); color: var(--dsk-part); }
 .sl-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--mbb-line); }
 .sl-act { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 600; color: var(--mbb-primary); }
 .sl-act.paylink { color: var(--mbb-scan-done); }
@@ -1457,6 +1458,60 @@
 .mb-pill { padding: 2px 6px; border-radius: 4px; font-size: 7px; font-weight: 700; }
 .mb-pill.paid { background: var(--dsk-paid-bg); color: var(--dsk-in); }
 .mb-pill.unpaid { background: var(--dsk-unpaid-bg); color: var(--dsk-out); }
+.mb-pill.part { background: var(--dsk-part-bg); color: var(--dsk-part); }
+
+/* Bulk actions on the sales list (the demo at 2:10). SCOPED to this table:
+   the Due In column has to hold "Overdue by 1 days" here, and 32px of it
+   elsewhere is right for the screens that print "1d". */
+.mb-head-row.sl-dsk-row .mb-c, .mb-row.sl-dsk-row .mb-c {
+  min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mb-head-row.sl-dsk-row { gap: 5px; }
+.mb-row.sl-dsk-row { gap: 5px; }
+/* The nine columns have to live inside the page beside the rail, so each one
+   is only as wide as its longest real string: "Overdue by 1 days",
+   "Partially Paid", "Automated Bill". Measured by rendering, not guessed. */
+.mb-head-row.sl-dsk-row .mb-c.tick, .mb-row.sl-dsk-row .mb-c.tick { width: 16px; }
+.mb-head-row.sl-dsk-row .mb-c.date, .mb-row.sl-dsk-row .mb-c.date { width: 58px; }
+.mb-head-row.sl-dsk-row .mb-c.no, .mb-row.sl-dsk-row .mb-c.no { width: 46px; }
+.mb-head-row.sl-dsk-row .mb-c.nm, .mb-row.sl-dsk-row .mb-c.nm { flex: 1; min-width: 54px; }
+.mb-head-row.sl-dsk-row .mb-c.due, .mb-row.sl-dsk-row .mb-c.due { width: 88px; white-space: nowrap; }
+.mb-head-row.sl-dsk-row .mb-c.status, .mb-row.sl-dsk-row .mb-c.status { width: 52px; }
+.mb-head-row.sl-dsk-row .mb-pill { white-space: nowrap; }
+.mb-row.sl-dsk-row .mb-c.due.late { color: var(--dsk-out); }
+.mb-head-row.sl-dsk-row .mb-c.bal, .mb-row.sl-dsk-row .mb-c.bal {
+  width: 66px; flex-direction: column; align-items: flex-end; gap: 1px; font-weight: 600;
+}
+.mb-row.sl-dsk-row .mb-pill { white-space: nowrap; font-size: 6.5px; padding: 2px 4px; }
+.mb-owed { color: var(--dsk-muted); font-size: 7px; font-weight: 400; white-space: nowrap; }
+.mb-c.auto { width: 66px; flex: none; display: flex; align-items: center; gap: 2px;
+  color: var(--dsk-muted); font-size: 6.5px; white-space: nowrap; overflow: hidden; }
+/* The unread mark the app puts on a row's menu. */
+.mb-c.menu { position: relative; }
+.mb-newdot { position: absolute; top: -2px; right: -2px; width: 4px; height: 4px; border-radius: 50%; background: var(--dsk-out); }
+
+/* The Bulk Actions menu, hung off its own button. */
+.mb-bulk { position: relative; }
+.mb-menu { position: absolute; top: calc(100% + 4px); right: 0; min-width: 96px; padding: 4px;
+  border: 1px solid var(--mbb-border); border-radius: 6px; background: var(--mbb-surface);
+  box-shadow: 0 6px 16px var(--mbb-card-shadow); z-index: 4; }
+.mb-menu-i { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 4px;
+  font-size: 8.5px; color: var(--dsk-ink); white-space: nowrap; }
+
+/* The items table (the demo at 0:45): a group chip under the name, the item's
+   own code, and stock that says what it is counted in. */
+.mb-head-row.itm-row, .mb-row.itm-row { gap: 6px; }
+.mb-head-row.itm-row .mb-c, .mb-row.itm-row .mb-c { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mb-head-row.itm-row .mb-c.tick, .mb-row.itm-row .mb-c.tick { width: 16px; flex: none; }
+.mb-head-row.itm-row .mb-c.nm, .mb-row.itm-row .mb-c.nm { flex: 1; min-width: 120px; }
+.mb-head-row.itm-row .mb-c.code, .mb-row.itm-row .mb-c.code { width: 72px; flex: none; }
+.mb-head-row.itm-row .mb-c.gdq, .mb-row.itm-row .mb-c.gdq { width: 80px; flex: none; }
+.mb-row.itm-row .mb-c.nm { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.itm-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.itm-cat { padding: 1px 5px; border-radius: 3px; background: var(--dsk-panel); color: var(--dsk-muted); font-size: 6.5px; font-weight: 600; }
+.mb-row.itm-row .mb-c.gdq.low { color: var(--dsk-late); }
+.itm-filter { display: flex; align-items: center; gap: 5px; padding: 5px 9px; border: 1px solid var(--mbb-border);
+  border-radius: 6px; background: var(--mbb-surface); color: var(--dsk-ink); font-size: 8.5px; white-space: nowrap; }
 
 /* The Profit and Loss report on a laptop. One table, headed Particulars and
  * Amount, with Gross Profit and Net Profit shaded - no cards, no columns.
@@ -2032,10 +2087,13 @@
 /* The voucher's own name takes what the fixed columns leave. Without this it
    collapsed to nothing and the statement had no "Opening Balance" on it. */
 .mb-head-row.pt-head .mb-c.nm, .mb-row.pt-row .mb-c.nm { flex: 1; min-width: 96px; }
-.mb-c.date { width: 74px; }
-.mb-c.sr { width: 112px; }
-.mb-c.amt { width: 86px; text-align: right; padding-right: 12px; }
-.mb-c.st { width: 72px; }
+/* SCOPED to the party's two tables. Written unscoped, ".mb-c.date" also hit
+   the sales list - which has its own 58px date column further up this file -
+   and silently widened it by 16px from the other end of the stylesheet. */
+.mb-head-row.pt-head .mb-c.date, .mb-row.pt-row .mb-c.date { width: 74px; }
+.mb-head-row.pt-head .mb-c.sr, .mb-row.pt-row .mb-c.sr { width: 112px; }
+.mb-head-row.pt-head .mb-c.amt, .mb-row.pt-row .mb-c.amt { width: 86px; text-align: right; padding-right: 12px; }
+.mb-head-row.pt-head .mb-c.st, .mb-row.pt-row .mb-c.st { width: 72px; }
 .mb-row.pt-row.edge { background: var(--mbb-strip-grey); font-weight: 500; }
 .pt-flag { padding: 2px 7px; border-radius: 4px; background: var(--mbb-warning-tint); color: var(--mbb-unpaid); font-size: 8.5px; font-weight: 700; }
 .pt-flag.paid { background: var(--mbb-success-tint); color: var(--mbb-green); }
@@ -2096,8 +2154,8 @@
 .gdtip { margin: 6px 14px 0; padding: 5px 9px; border-radius: 5px; background: var(--mbb-ink); color: var(--mbb-surface); font-size: 9px; width: fit-content; margin-left: auto; margin-right: 76px; }
 
 .mb-c.tick { width: 26px; }
-.gdbox { display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; border: 1px solid var(--mbb-border); border-radius: 3px; color: var(--mbb-surface); }
-.gdbox.on { background: var(--mbb-primary); border-color: var(--mbb-primary); }
+.tickbox { display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; border: 1px solid var(--mbb-border); border-radius: 3px; color: var(--mbb-surface); }
+.tickbox.on { background: var(--mbb-primary); border-color: var(--mbb-primary); }
 .mb-head-row.gdw-head-row .mb-c, .mb-row.gdw-row .mb-c { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mb-c.code { width: 92px; }
 .mb-c.gdq { width: 104px; text-align: right; padding-right: 12px; }

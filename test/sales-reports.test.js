@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { rawColoursIn } from '../src/colour-guard.js';
 import { SCREENS, catalogue } from '../screens/index.js';
-import { salesOf } from '../screens/sales-list.js';
+import { salesOf, statusOf, dueOf } from '../screens/sales-list.js';
 import { profitAndLoss, amount } from '../screens/profit-loss.js';
 
 const BOTH = ['sales-list', 'profit-loss'];
@@ -64,10 +64,35 @@ test('the sales list carries no total, because the real one does not', () => {
 test('the list shows what was paid and what was not', () => {
   const html = SCREENS['sales-list'].render(DATA, {});
   assert.ok(html.includes('Paid'));
-  assert.ok(html.includes('Unpaid'));
-  /* An unpaid bill is the only one that offers a way to chase it. */
+  /* The bill that has not been settled. In this shop's day that bill has had
+     something paid against it, so the pill reads Partially Paid - a third
+     state the list did not have until the wholesale demo showed it. */
+  assert.ok(html.includes('Partially Paid'));
+  /* A bill that is not settled is the only one that offers a way to chase
+     it, whether nothing has been paid or only some of it. */
   assert.ok(html.includes('Record Manually'));
   assert.ok(html.includes('Share Payment Link'));
+});
+
+test('a bill is Paid, Partially Paid or Unpaid, and the two lists agree', () => {
+  assert.deepEqual(statusOf({ amount: 1000, paid: true }),
+    { key: 'paid', label: 'Paid', unpaid: 0 });
+  assert.deepEqual(statusOf({ amount: 1000, paid: false }),
+    { key: 'unpaid', label: 'Unpaid', unpaid: 1000 });
+  assert.deepEqual(statusOf({ amount: 1000, paid: false, part: 0.4 }),
+    { key: 'part', label: 'Partially Paid', unpaid: 600 });
+  /* A share of nothing is not a part payment. */
+  assert.equal(statusOf({ amount: 1000, paid: false, part: 0 }).key, 'unpaid');
+});
+
+test('Due In is written the way the app writes it', () => {
+  assert.equal(dueOf({}).label, '-');
+  assert.equal(dueOf({ due: 0 }).label, 'Due Today');
+  assert.equal(dueOf({ due: 1 }).label, 'Due Tomorrow');
+  assert.equal(dueOf({ due: 4 }).label, 'Due in 4 days');
+  /* The app's own plural, kept rather than corrected. */
+  assert.equal(dueOf({ overdue: 1 }).label, 'Overdue by 1 days');
+  assert.equal(dueOf({ overdue: 1 }).late, true);
 });
 
 test('changing the range narrows it to today', () => {

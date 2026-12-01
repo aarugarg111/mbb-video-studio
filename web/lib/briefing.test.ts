@@ -92,9 +92,18 @@ test('the briefing is small enough to paste into a chat box', () => {
      seven new screens, and a screen the model is not shown is a screen it
      can never propose. A table that grows with the catalogue is the table
      doing its job, and 33,000 characters pastes into a chat box exactly as
-     well as 32,000 does. */
+     well as 32,000 does.
+
+     Raised again, by 48 characters' worth: four button names - select-all,
+     tick-0 and two bulk-actions - which are what let a clip tick rows and
+     open the Bulk Actions menu. The same reasoning as above: a button the
+     model is not told about is a button no clip can ever press.
+
+     The next time this fails, check WHY before raising it. Four button names
+     is the table; a thousand characters is a rule written long, and the
+     rules in claude.ts are where to look. */
   const briefing = briefingFor(SCRIPT);
-  assert.ok(briefing.length < 33000, `the briefing has grown to ${briefing.length} characters`);
+  assert.ok(briefing.length < 34000, `the briefing has grown to ${briefing.length} characters`);
 });
 
 test('the briefing does not ask for a field the renderer throws away', () => {

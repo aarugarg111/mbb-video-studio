@@ -96,7 +96,16 @@ export const KINDS = ['Main', 'Secondary', 'Outlet'];
  * the same item has the same code in every frame of every clip. */
 export function codeFor(item, i = 0) {
   if (item?.code) return String(item.code);
-  const letters = String(item?.name ?? 'ITM').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3) || 'ITM';
+  /* A shop that groups its stock codes it by group - FMCG005, not FIV005.
+     That is how the codes read in the wholesale demo, and it is the only
+     reason the category is worth carrying. Without one, the item's own
+     initials, which is what every other shop's codes look like. */
+  const group = item?.category ? String(item.category) : '';
+  const source = group || item?.name || 'ITM';
+  /* The group's code is its whole short name - FMCG - where an item's is its
+     first three letters. Trimming FMCG to FMC would be a code the shop does
+     not use. */
+  const letters = String(source).toUpperCase().replace(/[^A-Z]/g, '').slice(0, group ? 4 : 3) || 'ITM';
   return `${letters}${String(i + 1).padStart(3, '0')}`;
 }
 const SECOND = 'Warehouse';

@@ -3,6 +3,7 @@ import { icons } from '../src/icons.js';
 import { formatINR } from '../src/money.js';
 import { isLow } from './items.js';
 import { itemsFor, lowStockFor } from './items.js';
+import { codeFor } from './godowns.js';
 import { sidebar, topActions, referralStrip, pendingActions } from './mbb-desktop-chrome.js';
 
 export const name = 'mbb-desktop-items';
@@ -14,31 +15,56 @@ export const name = 'mbb-desktop-items';
  * written down, so a script that says "paanch item khatam hone wale hain" can
  * make that true by giving five items a small stock - and the number on screen
  * follows.
+ *
+ * BULK ACTIONS and the item's code added from the product demo in Downloads,
+ * "Billing Software for Wholesalers - Product Demo (Long Form)", at 0:45,
+ * read off the 4K frame:
+ *
+ *   - A CHECKBOX on every row and one in the header. Bulk Actions was a
+ *     button with nothing to act on until this existed.
+ *   - The columns, in the app's order: Item Name (sortable), Item Code,
+ *     Stock QTY (sortable), Selling Price, Purchase Price. This screen had
+ *     the two prices the other way round and no code at all.
+ *   - The item's GROUP under its name, as a grey chip, and the code built
+ *     from that group - FMCG005. A shop without groups has neither, which is
+ *     most shops; the chip is not invented to fill the space.
+ *   - Stock carries its unit: 95 BOX, 30 CTN, 193 PCS. A wholesaler sells
+ *     cartons, and a column reading "95" alone does not say of what.
+ *
+ * DISCLOSED: the recording is zoomed on the table, so the three stat cards
+ * above the bar are from the earlier reference frame rather than from this
+ * demo, and whether the running app still shows them there is not something
+ * this frame can settle.
  */
 export const device = 'desktop';
 
 /* Where the camera rests. A 16:9 window inside a 9:16 video has to be pushed
  * in on to fill the picture, and what goes out of frame when it is should be
  * chrome rather than content - so the camera sits right of the rail. */
-export const focus = { x: 423, y: 203 };
+/* Six columns wide, the name at one end and the purchase price at the other,
+ * so the camera is told to keep the whole table across the picture - the same
+ * reason the reports and the sales list ask for it. Measured, not guessed. */
+export const focus = { x: 419, y: 203, fit: 580 };
 export const url = 'mybillbook.in/app/home/items';
 
 /* Coordinates are in the desktop's 720x540 space and are MEASURED. */
 export const targets = {
   /* The rail's own button, where a laptop bill starts. */
   'create-sales-invoice': { x: 63, y: 46 },
-  'create-item': { x: 674, y: 166 },
-  'low-stock': { x: 423, y: 118 },
-  'item-row-0': { x: 423, y: 233 },
-  'item-row-1': { x: 423, y: 260 },
-  'item-row-2': { x: 423, y: 287 },
-  'item-row-3': { x: 423, y: 314 },
-  'item-row-4': { x: 423, y: 341 },
-  'bulk-actions': { x: 590, y: 165 }
+  'create-item': { x: 673, y: 165 },
+  'low-stock': { x: 423, y: 119 },
+  'item-row-0': { x: 423, y: 241 },
+  'item-row-1': { x: 423, y: 273 },
+  'item-row-2': { x: 423, y: 305 },
+  'item-row-3': { x: 423, y: 337 },
+  'item-row-4': { x: 423, y: 369 },
+  'bulk-actions': { x: 583, y: 166 },
+  'select-all': { x: 156, y: 201 }
 };
 
-/* Tapping Low Stock narrows the table, the same way the phone's pill does. */
-export const tapEffects = { 'low-stock': { lowStock: 1 } };
+/* Tapping Low Stock narrows the table, the same way the phone's pill does;
+ * the header's box ticks the rows Bulk Actions would act on. */
+export const tapEffects = { 'low-stock': { lowStock: 1 }, 'select-all': { ticked: 1 } };
 
 /* A shop's shelf is longer than a window, here too. */
 export const scrolls = true;
@@ -55,6 +81,13 @@ export function render(data, state) {
   /* From the shop, not from the rows that fitted - see lowStockFor. */
   const low = lowStockFor(data);
   const onlyLow = Number(state?.lowStock ?? 0) > 0;
+  const ticked = Number(state?.ticked ?? 0) > 0;
+  /* NOT DRAWN: the group filter chip the demo shows beside the search box,
+     "FMCG (10)" with a cross. A chip saying a group is being filtered on,
+     over a table still showing every other group, is a screen contradicting
+     itself - and this list is the recipe's own shelf, which the studio does
+     not filter. The chip belongs with a filter, and the filter belongs with
+     a script that asks for one. */
   const rows = onlyLow ? low : all;
   const room = Math.max(0, rows.length * ROW - VISIBLE);
   const scroll = Math.min(room, Math.max(0, Number(state?.scroll ?? 0)));
@@ -69,11 +102,16 @@ export function render(data, state) {
     </div>`;
 
   const row = (item, i) => `
-    <div class="mb-row" id="item-row-${i}">
-      <div class="mb-c nm">${esc(item.name)}</div>
-      <div class="mb-c cat">${Number(item.stock ?? 0)} ${esc(item.unit || 'PCS')}</div>
-      <div class="mb-c kind">${formatINR(item.purchase ?? 0)}</div>
-      <div class="mb-c bal ${isLow(item) ? 'low' : ''}">${formatINR(item.rate ?? 0)}</div>
+    <div class="mb-row itm-row" id="item-row-${i}">
+      <div class="mb-c tick"><span class="tickbox${ticked ? ' on' : ''}">${ticked ? icons.check(9) : ''}</span></div>
+      <div class="mb-c nm">
+        <div class="itm-name">${esc(item.name)}</div>
+        ${item.category ? `<span class="itm-cat">${esc(item.category)}</span>` : ''}
+      </div>
+      <div class="mb-c code">${esc(codeFor(item, i))}</div>
+      <div class="mb-c gdq ${isLow(item) ? 'low' : ''}">${Number(item.stock ?? 0)} ${esc(item.unit || 'PCS')}</div>
+      <div class="mb-c gdq">${formatINR(item.rate ?? 0)}</div>
+      <div class="mb-c gdq">${formatINR(item.purchase ?? 0)}</div>
     </div>`;
 
   return `
@@ -98,16 +136,22 @@ export function render(data, state) {
     </div>
 
     <div class="mb-bar">
-      <div class="mb-search"><span class="ico">${icons.search(11)}</span>Search by Item Name</div>
-      <div class="mb-abtn ghost" id="bulk-actions"><span class="ico">${icons.sliders(11)}</span>Bulk Actions</div>
+      <div class="mb-search"><span class="ico">${icons.search(11)}</span>Search by Item Name, Item Code</div>
+      <div class="mb-bulk">
+        <div class="mb-abtn ghost" id="bulk-actions"><span class="ico">${icons.sliders(11)}</span>Bulk Actions <span class="ico mb-chev">${icons.chevDown(9)}</span></div>
+      </div>
       <div class="mb-abtn primary" id="create-item">Create Item</div>
     </div>
 
-    <div class="mb-head-row">
-      <div class="mb-c nm">Item Name</div>
-      <div class="mb-c cat">Stock</div>
-      <div class="mb-c kind">Purchase Price</div>
-      <div class="mb-c bal">Selling Price</div>
+    <div class="mb-head-row itm-row">
+      <div class="mb-c tick" id="select-all">
+        <span class="tickbox${ticked ? ' on' : ''}">${ticked ? icons.check(9) : ''}</span>
+      </div>
+      <div class="mb-c nm">Item Name <span class="ico mb-sort">${icons.sliders(8)}</span></div>
+      <div class="mb-c code">Item Code</div>
+      <div class="mb-c gdq">Stock QTY <span class="ico mb-sort">${icons.sliders(8)}</span></div>
+      <div class="mb-c gdq">Selling Price</div>
+      <div class="mb-c gdq">Purchase Price</div>
     </div>
     <div class="mb-rowscroll">
     <div class="mb-rows" style="transform: translateY(${(-scroll).toFixed(1)}px)">
