@@ -54,7 +54,7 @@ export const SCREENS = {
   'mbb-desktop-party': ['tab-transactions', 'tab-ledger', 'create-purchase-invoice',
     'download-excel', 'print-pdf', 'share',
     'row-0', 'row-1', 'row-2', 'led-0', 'led-1', 'led-2'],
-  'mbb-desktop-stock-transfer': ['from-godown', 'to-godown', 'item-field', 'quantity', 'transfer'],
+  'mbb-desktop-stock-transfer': ['transfer-date', 'from-godown', 'quantity', 'to-godown', 'transfer'],
   parties: ['party-row-0', 'party-row-1', 'send-reminder-0', 'shared-ledgers', 'create-party', 'search'],
   'scan-bills': ['open-camera', 'upload-pdf', 'browse-gallery'],
   'scan-camera': ['shutter', 'flip'],

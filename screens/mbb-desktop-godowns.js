@@ -28,6 +28,17 @@ export const name = 'mbb-desktop-godowns';
  *     and before anything is ticked it says so in a tooltip: "Select items
  *     to transfer stock".
  *
+ * CORRECTED against the un-zoomed frame of the same page, at 1:55. It shows
+ * the top of the page after all, so three guesses can go:
+ *
+ *   - The heading is "Godown Management" - which the feature page had right
+ *     - and the button beside it reads "Create Godown", not "Add Godown".
+ *   - A line of small print sits centred above the picker: "Serialized items
+ *     are not shown here".
+ *   - The table has SEVEN columns, not five: Item name, Item Code, Item
+ *     Batch, Stock QTY, Stock Value, Selling Price, Purchase Price. Item
+ *     Batch and Purchase Price were both missing.
+ *
  * The cards were prettier. They were also not what a customer opening the
  * app sees, and a support clip that shows a page they cannot find is worse
  * than no clip. A marketing render is a picture of an idea; a screen
@@ -41,17 +52,20 @@ export const name = 'mbb-desktop-godowns';
 export const device = 'desktop';
 export const url = 'mybillbook.in/app/home/items/godown';
 
-export const focus = { x: 423, y: 203 };
+/* Seven columns, the name at one end and the purchase price at the other,
+ * so the camera is told to keep the whole table across the picture - the same
+ * reason the items page and the sales list ask for it. */
+export const focus = { x: 423, y: 203, fit: 580 };
 
 /* Coordinates are in the desktop's 720x405 space and are MEASURED. */
 export const targets = {
-  'godown-select': { x: 259, y: 75 },
-  'add-godown': { x: 352, y: 21 },
-  'transfer-stock': { x: 659, y: 119 },
-  'item-row-0': { x: 423, y: 231 },
-  'item-row-1': { x: 423, y: 263 },
-  'item-row-2': { x: 423, y: 295 },
-  'item-row-3': { x: 423, y: 327 }
+  'godown-select': { x: 259, y: 103 },
+  'add-godown': { x: 351, y: 22 },
+  'transfer-stock': { x: 659, y: 147 },
+  'item-row-0': { x: 423, y: 259 },
+  'item-row-1': { x: 423, y: 291 },
+  'item-row-2': { x: 423, y: 323 },
+  'item-row-3': { x: 423, y: 355 }
 };
 
 /* Opening the picker, and choosing the other place. Two beats a clip can
@@ -77,9 +91,14 @@ export function render(data, state) {
       <div class="mb-c tick"><span class="tickbox${ticked && i === 0 ? ' on' : ''}">${ticked && i === 0 ? icons.check(9) : ''}</span></div>
       <div class="mb-c nm">${esc(item.name)}</div>
       <div class="mb-c code">${esc(codeFor(item, i))}</div>
+      <!-- Empty unless the recipe gives the item a batch, which is what the
+           app shows for the biscuits in the recording. A batch number
+           invented to fill the column would be a batch number on camera. -->
+      <div class="mb-c code">${esc(item.batch ?? '')}</div>
       <div class="mb-c gdq">${atPlace(item, place).toFixed(0)} ${esc(item.unit || 'PCS')}</div>
       <div class="mb-c gdq">${formatINR(Math.round(atPlace(item, place) * unitValue(item)))}</div>
       <div class="mb-c gdq">${formatINR(item.rate ?? 0)}</div>
+      <div class="mb-c gdq">${formatINR(item.purchase ?? 0)}</div>
     </div>`;
 
   return `
@@ -89,8 +108,13 @@ export function render(data, state) {
   <div class="mb-main">
     <div class="mb-top">
       <div class="mb-title">Godown Management</div>
-      <div class="mb-abtn primary" id="add-godown"><span class="ico">${icons.plus(11)}</span>Add Godown</div>
+      <div class="mb-abtn primary" id="add-godown">Create Godown</div>
     </div>
+
+    <!-- The app's own small print, centred over the page: a serialised item
+         is tracked one piece at a time and so has no single stock figure to
+         put in this table. -->
+    <div class="gdserial">Serialized items are not shown here</div>
 
     <!-- One godown at a time, picked here. The chip is the app's own way of
          saying which one the business started with. -->
@@ -124,9 +148,11 @@ export function render(data, state) {
       <div class="mb-c tick"><span class="tickbox"></span></div>
       <div class="mb-c nm">Item name</div>
       <div class="mb-c code">Item Code</div>
+      <div class="mb-c code">Item Batch</div>
       <div class="mb-c gdq">Stock QTY</div>
       <div class="mb-c gdq">Stock Value</div>
       <div class="mb-c gdq">Selling Price</div>
+      <div class="mb-c gdq">Purchase Price</div>
     </div>
     <div class="mb-rows">
       ${items.map(row).join('')}

@@ -2214,6 +2214,14 @@
 .tickbox { display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; border: 1px solid var(--mbb-border); border-radius: 3px; color: var(--mbb-surface); }
 .tickbox.on { background: var(--mbb-primary); border-color: var(--mbb-primary); }
 .mb-head-row.gdw-head-row .mb-c, .mb-row.gdw-row .mb-c { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Seven columns have to share the width five used to, so this table's own
+   columns are narrower than the shared ones. */
+.mb-head-row.gdw-head-row .mb-c.code, .mb-row.gdw-row .mb-c.code { width: 54px; flex: none; }
+.mb-head-row.gdw-head-row .mb-c.gdq, .mb-row.gdw-row .mb-c.gdq { width: 68px; flex: none; padding-right: 7px; }
+.mb-head-row.gdw-head-row .mb-c.nm, .mb-row.gdw-row .mb-c.nm { flex: 1; min-width: 90px; }
+.mb-head-row.gdw-head-row .mb-c { font-size: 8px; }
+/* The app's small print over the table, centred on the page. */
+.gdserial { margin: 7px 14px 0; text-align: center; font-size: 9px; color: var(--mbb-ink-muted); }
 .mb-c.code { width: 92px; }
 .mb-c.gdq { width: 104px; text-align: right; padding-right: 12px; }
 
@@ -2228,10 +2236,33 @@
 /* The transfer, once it is made: the app's own card over the screen, with a
    green tick. Not a line of text on the form - see stock-transfer.js. */
 .gdscrim { position: absolute; inset: 0; background: var(--mbb-card-shadow); }
-.gdmodal { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); width: 252px; box-sizing: border-box; padding: 22px 18px 20px; border-radius: 10px; background: var(--mbb-surface); box-shadow: 0 6px 24px var(--mbb-card-shadow); text-align: center; }
+.gdmodal { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); width: 252px; box-sizing: border-box; border-radius: 10px; overflow: hidden; background: var(--mbb-surface); box-shadow: 0 6px 24px var(--mbb-card-shadow); text-align: center; }
 .gdmodal .gdx { position: absolute; right: 11px; top: 10px; color: var(--mbb-ink-muted); }
-.gdtick { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; margin: 0 auto; border-radius: 999px; background: var(--mbb-success-tint); color: var(--mbb-green); }
+.gdmodal-b { padding: 22px 18px 24px; }
+/* Solid green with a white tick, which is what the recording shows - a
+   tinted circle with a green tick was the studio's own invention. */
+.gdtick { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; margin: 0 auto; border-radius: 999px; background: var(--mbb-green); color: var(--mbb-surface); }
 .gdmsg { margin-top: 13px; font-size: 12.5px; font-weight: 700; color: var(--mbb-ink); }
+/* The Transfer dialog: a small centred card, the width of the confirmation
+   that follows it. Its fields stack, because it asks four short questions. */
+.gdx-win { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 252px; box-sizing: border-box; border-radius: 10px; background: var(--mbb-surface); box-shadow: 0 6px 24px var(--mbb-card-shadow); overflow: hidden; }
+.gdx-top { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--mbb-strip-grey); }
+.gdx-ttl { flex: 1; min-width: 0; font-size: 11px; font-weight: 700; color: var(--mbb-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gdx-x { flex: none; display: flex; align-items: center; justify-content: center; width: 18px; height: 18px; border: 1px solid var(--mbb-border); border-radius: 4px; background: var(--mbb-surface); color: var(--mbb-ink-muted); }
+.gdx-body { padding: 10px 12px 12px; }
+.gdx-f + .gdx-f { margin-top: 9px; }
+.gdx-k { font-size: 9px; color: var(--mbb-ink-muted); }
+.gdx-k i { color: var(--mbb-danger); font-style: normal; }
+.gdx-v { display: flex; align-items: center; gap: 6px; margin-top: 4px; padding: 6px 8px; border: 1px solid var(--mbb-border); border-radius: 5px; font-size: 10px; color: var(--mbb-ink); }
+.gdx-v .grow { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gdx-v .ico { flex: none; color: var(--mbb-ink-muted); }
+/* The unit gets its own grey box at the end of the field, the way the app
+   draws it - not a word trailing the number. */
+.gdx-unit { flex: none; margin: -6px -8px -6px 0; padding: 6px 8px; border-left: 1px solid var(--mbb-border); background: var(--mbb-strip-grey); font-size: 9px; color: var(--mbb-ink-muted); }
+.gdx-cur { margin-top: 5px; font-size: 9px; color: var(--mbb-ink-muted); }
+.gdx-cur + .gdx-f { margin-top: 9px; }
+.gdx-foot { display: flex; justify-content: flex-end; gap: 7px; padding: 9px 12px; border-top: 1px solid var(--mbb-hairline); }
+
 .gdsub2 { margin-top: 5px; font-size: 10px; color: var(--mbb-ink-muted); }
 
 /* A transfer has one button and no second action beside it, so it takes the
