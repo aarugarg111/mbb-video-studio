@@ -1596,7 +1596,12 @@
 
 .rl-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--dsk-rule); border: 1px solid var(--dsk-rule); border-radius: 8px; overflow: hidden; align-content: start; }
 .rl-col { padding: 7px 9px 9px; background: var(--dsk-card); }
-.rl-head { display: flex; align-items: center; gap: 5px; margin-bottom: 3px; padding-bottom: 5px; font-size: 8px; font-weight: 600; color: var(--dsk-muted); border-bottom: 1px solid var(--dsk-rule); }
+/* A group's heading sits in a band of its own, the full width of the column
+   and shaded - MEASURED off the demo at 3:16, where it is a touch bluer than
+   the page behind the window. The negative margins pull it out past the
+   column's padding; without them the band stopped short of both edges and
+   read as a label rather than as a header row. */
+.rl-head { display: flex; align-items: center; gap: 5px; margin: -7px -9px 3px; padding: 6px 9px; font-size: 8px; font-weight: 600; color: var(--dsk-muted); background: var(--dsk-group); border-bottom: 1px solid var(--dsk-rule); }
 .rl-row { display: flex; align-items: center; gap: 5px; padding: 4px 2px; font-size: 8.5px; }
 .rl-nm { min-width: 0; margin-right: auto; }
 .rl-star { flex: none; color: var(--dsk-star); }

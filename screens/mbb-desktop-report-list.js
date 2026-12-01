@@ -35,7 +35,7 @@ export const targets = {
   'create-sales-invoice': { x: 63, y: 45 },
   'ca-sharing': { x: 651, y: 22 },
   'open-balance-sheet': { x: 179, y: 108 },
-  'open-profit-loss': { x: 195, y: 146 },
+  'open-profit-loss': { x: 195, y: 165 },
   'open-low-stock': { x: 191, y: 334 }
 };
 
@@ -45,8 +45,13 @@ const FILTERS = ['Party', 'Category', 'Payment Collection', 'Item', 'Invoice Det
 /* Each group is [heading, icon, reports]. A report is a name, or a name with
  * an id to tap and a tag to print beside it. */
 const GROUPS = [
-  ['Favourite', 'star', [
+  /* Favourite holds five in the demo at 3:16, and Daybook is the one this
+     column was missing - the group had four and a row's worth of white space
+     under them. A favourite is a second copy of a report that also lives in
+     its own group, which is why GSTR-1 appears here as well as under GST. */
+  ['Favourite', 'sparkle', [
     ['Balance Sheet', 'open-balance-sheet'],
+    ['Daybook'],
     ['GSTR-1 (Sales)'],
     ['Profit And Loss Report', 'open-profit-loss'],
     ['Sales Summary - Staff Wise']

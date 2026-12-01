@@ -33,10 +33,16 @@ export const icons = {
   print: (s = 26) => svg(s, '<path d="M7 9V4h10v5M7 17H4v-7h16v7h-3M7 14h10v6H7z"/>', 'stroke-width="1.7"'),
   /* The Reports page marks a favourite with a solid star, and offers the
    * report by email beside the download. */
+  /* The Favourite group's heading on the Reports page is NOT a star - it is a
+     sparkle, a big four-pointed one with two small ones beside it. Read off
+     the product demo at 3:16; the rows' own favourite marks are stars, and
+     drawing the heading with one too made two different things look alike. */
+  sparkle: (s = 20) => svg(s, '<path d="M15 4c.9 5.6 2.3 7.1 8 8-5.7.9-7.1 2.4-8 8-.9-5.6-2.3-7.1-8-8 5.7-.9 7.1-2.4 8-8Z"/><path d="M4 4.4v3.2M2.4 6h3.2M4.5 15.6v3.2M2.9 17.2h3.2"/>', 'stroke-width="1.5"'),
   star: (s = 14) => svg(s, '<path d="M12 3.4l2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.8-5.4 2.8 1-6L3.2 9.8l6.1-.9z" fill="currentColor" stroke="none"/>'),
   mail: (s = 14) => svg(s, '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5"/>', 'stroke-width="1.7"'),
   download: (s = 26) => svg(s, '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', 'stroke-width="1.8"'),
-  share: (s = 26) => svg(s, '<circle cx="6" cy="12" r="2.4"/><circle cx="17" cy="6" r="2.4"/><circle cx="17" cy="18" r="2.4"/><path d="M8.2 11l6.6-3.8M8.2 13l6.6 3.8"/>', 'stroke-width="1.7"'),
+  share: (s = 26) => svg(s, '<circle cx="6" cy="12" r="2.4"/><circle cx="17" cy="6" r="2.4"/><circle cx="17" cy="18" r="2.4"/><path d="M8.2 11l6.6-3.8M8.2 13l6.6 3.8"/>', 'stroke-width="1.7"')
+,
   /* Items and Create New Item screens. */
   settings: (s = 24) => svg(s, '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5l1.6 2.6 3-.6.6 3 2.6 1.6-1.6 2.6 1.6 2.6-2.6 1.6-.6 3-3-.6L12 21.5l-1.6-2.6-3 .6-.6-3-2.6-1.6 1.6-2.6-1.6-2.6 2.6-1.6.6-3 3 .6z"/>', 'stroke-width="1.7"'),
   sliders: (s = 22) => svg(s, '<path d="M3 6h18M3 12h18M3 18h18"/><circle cx="15" cy="6" r="2" fill="var(--mbb-surface)"/><circle cx="9" cy="12" r="2" fill="var(--mbb-surface)"/><circle cx="15" cy="18" r="2" fill="var(--mbb-surface)"/>', 'stroke-width="1.8"'),
