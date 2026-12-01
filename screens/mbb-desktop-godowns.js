@@ -60,6 +60,8 @@ export const focus = { x: 423, y: 203, fit: 580 };
 /* Coordinates are in the desktop's 720x405 space and are MEASURED. */
 export const targets = {
   'godown-select': { x: 259, y: 103 },
+  'godown-0': { x: 221, y: 163 },
+  'godown-1': { x: 221, y: 193 },
   'add-godown': { x: 351, y: 22 },
   'transfer-stock': { x: 659, y: 147 },
   'item-row-0': { x: 423, y: 259 },
@@ -72,11 +74,16 @@ export const targets = {
  * play without leaving the page. */
 export const tapEffects = {
   'godown-select': { picking: 1 },
+  /* Choosing one shuts the list and swaps the table under it. */
+  'godown-0': { place: 0, picking: 0 },
+  'godown-1': { place: 1, picking: 0 },
   'item-row-0': { ticked: 1 }
 };
 
 /* The list drops over the table, so the ring finishes on the select first. */
-export const dismisses = ['godown-select'];
+/* All three take away what they were drawn on: the select opens the list
+ * over itself, and choosing an entry takes the list away. */
+export const dismisses = ['godown-select', 'godown-0', 'godown-1'];
 
 export function render(data, state) {
   const places = spread(data);
@@ -134,7 +141,14 @@ export function render(data, state) {
       ${picking ? `
         <div class="gdlist">
           <div class="gdlist-h">Active Godown</div>
-          ${places.map((p, i) => `<div class="gdlist-i${i === place ? ' on' : ''}">${esc(p.name)}</div>`).join('')}
+          <!-- The entries carry ids, so a clip can actually choose one. The
+               picker could be opened and not answered: it had no way to
+               close and nothing behind it, which on camera is a menu that
+               drops over the table and stays there.
+               The id is on the NAME, not the row: a row is the list's width
+               and a godown's name is half of it, so a tap measured on the
+               row landed in the blank space beside the words. -->
+          ${places.map((p, i) => `<div class="gdlist-i${i === place ? ' on' : ''}">${i < 2 ? `<span id="godown-${i}">${esc(p.name)}</span>` : esc(p.name)}</div>`).join('')}
         </div>` : ''}
     </div>
 

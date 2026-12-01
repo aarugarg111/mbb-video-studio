@@ -2213,6 +2213,11 @@
 .gdlist-h { padding: 7px 10px; background: var(--mbb-strip-grey); font-size: 9.5px; color: var(--mbb-ink-muted); }
 .gdlist-i { padding: 8px 10px; font-size: 10px; color: var(--mbb-ink); border-top: 1px solid var(--mbb-hairline); }
 .gdlist-i.on { font-weight: 700; }
+/* A fixed width, because the tap point would otherwise sit at the middle of
+   whatever the godown happens to be called: measured against one shop's
+   names the ring landed 25px off another's. Same reason the party page's
+   Create Purchase Invoice button is sized rather than hugged to its text. */
+.gdlist-i span { display: inline-block; width: 92px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
 
 /* Transfer Stock acts on the ticked rows, and says so until there are any. */
 .mb-abtn.blue { border: 1px solid var(--mbb-info); background: var(--mbb-tint-100); color: var(--mbb-info); }

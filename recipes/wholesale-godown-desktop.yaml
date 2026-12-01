@@ -1,0 +1,63 @@
+# Wholesale: moving stock between godowns, on a laptop.
+#
+# The SAME feature as recipes/wholesale-godown.yaml, drawn in the laptop's
+# interface - which is the rule for every desktop recipe here. What the wider
+# screen buys is that one godown's whole shelf is on screen while the transfer
+# is made, so the clip can show the quantity leaving a real number.
+#
+# Built to match the product demo's own order at 1:48-1:55: pick the godown,
+# find the item, tick it, move some of it, and watch the app say it is done.
+#
+# The shop, the goods and every figure are invented for the demonstration.
+video: wholesale-godown-desktop
+
+business:
+  name: BALAJI TRADING COMPANY
+  gstin: 27ABCDE1234F1Z5
+  address: Transport Nagar, Nagpur, Maharashtra, 440016
+
+party:
+  name: SHREE KIRANA STORES
+  phone: 98765 43210
+  address: Itwari Market, Nagpur, Maharashtra, 440002
+
+invoice:
+  number: 4418
+  theme: none
+
+# Main Location is the app's own, made when the feature is switched on, so it
+# is not written here - only the second place is.
+godowns:
+  - { name: Transport Nagar Shed, address: "Plot 14, Transport Nagar, Nagpur" }
+
+items:
+  - { name: SUGAR 50KG BAG,      rate: 2400, qty: 10, gst: 5, unit: BAG, purchase: 2210, stock: 180 }
+  - { name: REFINED OIL 15L TIN, rate: 1850, qty: 6,  gst: 5, unit: TIN, purchase: 1690, stock: 96 }
+  - { name: ATTA 50KG BAG,       rate: 1650, qty: 8,  gst: 5, unit: BAG, purchase: 1510, stock: 140 }
+  - { name: TOOR DAL 30KG BAG,   rate: 4200, qty: 4,  gst: 5, unit: BAG, purchase: 3950, stock: 62 }
+
+transfer:
+  quantity: 25
+
+shots:
+  # One unbroken take of the page: open the picker, answer it, tick the bag of
+  # sugar, press Transfer Stock. Cutting between these would hide the thing
+  # the clip is about, which is that the whole shelf stays in view throughout.
+  - screen: mbb-desktop-godowns
+    duration: 9.0
+    actions:
+      - { at: 1.2, do: tap, target: godown-select }
+      - { at: 2.6, do: tap, target: godown-1 }
+      - { at: 4.6, do: tap, target: godown-select }
+      - { at: 5.6, do: tap, target: godown-0 }
+      - { at: 7.0, do: tap, target: item-row-0 }
+      - { at: 8.0, do: tap, target: transfer-stock }
+
+  # The dialog, and the app's own confirmation after it.
+  - screen: mbb-desktop-stock-transfer
+    duration: 6.4
+    actions:
+      - { at: 1.0, do: tap, target: transfer-date }
+      - { at: 2.2, do: tap, target: quantity }
+      - { at: 3.4, do: tap, target: to-godown }
+      - { at: 4.6, do: tap, target: transfer }

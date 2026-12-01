@@ -98,3 +98,23 @@ test('the confirmation says one line and does not repeat what moved', () => {
   assert.equal(html.includes('gdsub2'), false);
   assert.equal(/moved to/.test(html), false);
 });
+
+test('the picker can be answered, not only opened', () => {
+  const { tapEffects, dismisses } = SCREENS['mbb-desktop-godowns'];
+  /* It had no way to close and nothing behind it: on camera that is a menu
+     dropped over the table that stays there for the rest of the shot. */
+  assert.deepEqual(tapEffects['godown-0'], { place: 0, picking: 0 });
+  assert.deepEqual(tapEffects['godown-1'], { place: 1, picking: 0 });
+  for (const id of ['godown-select', 'godown-0', 'godown-1']) {
+    assert.ok(dismisses.includes(id), `${id} takes away what it was drawn on`);
+  }
+});
+
+test('choosing the other godown swaps the table under it', () => {
+  const here = page({ picking: 1 });
+  assert.match(here, /id="godown-1"/);
+  const main = /class="mb-c gdq[^"]*">(\d+) BAG/.exec(page({}))[1];
+  const other = /class="mb-c gdq[^"]*">(\d+) BAG/.exec(page({ place: 1 }))[1];
+  assert.notEqual(main, other, 'the two godowns hold different amounts');
+  assert.equal(Number(main) + Number(other), 180, 'and between them, the whole shelf');
+});
