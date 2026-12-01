@@ -116,7 +116,8 @@ export const SCREENS = {
      gives 'bulk-actions' something to act on: the menu is worth opening only
      over a list with rows chosen. */
   'mbb-desktop-sales-list': ['new-bill', 'create-sales-invoice', 'bill-row-0', 'change-range', 'total-sales',
-    'bulk-actions', 'select-all', 'tick-0'],
+    'bulk-actions', 'select-all', 'tick-0', 'bulk-download', 'bulk-range', 'bulk-party',
+    'bulk-email', 'send-to-ca', 'email-invoices'],
   'mbb-desktop-report-list': ['create-sales-invoice', 'ca-sharing', 'open-balance-sheet', 'open-profit-loss', 'open-low-stock'],
   'mbb-desktop-reports': ['create-sales-invoice', 'change-range', 'email-excel', 'excel', 'print-pdf', 'net-profit', 'pick-range'],
   'mbb-desktop-create-item': ['item-name', 'hsn', 'tab-stock', 'batching', 'save'],

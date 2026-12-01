@@ -31,6 +31,25 @@ export const name = 'mbb-desktop-sales-list';
  *   - A clock and "Automated Bill" beside the status on bills the shop did
  *     not type by hand, and a red dot on the row menu.
  *
+ * BULK DOWNLOAD, the dialog behind that menu item, added from the same
+ * recording at 2:12. The menu item led nowhere until now:
+ *
+ *   Invoice Bulk Download                                      x
+ *   +--------------------------------------------------------+
+ *   | Select Date Range          Select Party (Optional)      |
+ *   | [cal] Last 7 days      v   [ Chetan                 x ] |
+ *   +--------------------------------------------------------+
+ *   Email
+ *   [ Enter Your Email                                        ]
+ *   [ ] Send to CA
+ *   4 Invoice(s) Selected                    Cancel  [ Email ]
+ *
+ * The two range-and-party fields sit together in a grey panel; Email and
+ * Send to CA do not. The count at the foot is the rows this screen has
+ * ticked, worked out rather than written down, so the dialog cannot say four
+ * while one row is ticked behind it. Email is dead until an address is
+ * typed, which is why the recording shows it greyed.
+ *
  * NOT COPIED: the black tooltip reading "Easily perform bulk actions on all
  * your vouchers" that sits beside the button in the recording. It may be the
  * app's own coach-mark or the video's annotation, and the frame cannot settle
@@ -62,18 +81,26 @@ export const targets = {
   'total-sales': { x: 207, y: 70 },
   'bulk-actions': { x: 549, y: 118 },
   'select-all': { x: 156, y: 156 },
-  'tick-0': { x: 156, y: 197 }
+  'tick-0': { x: 156, y: 197 },
+  'bulk-download': { x: 542, y: 150 },
+  'bulk-range': { x: 293, y: 168 },
+  'bulk-party': { x: 428, y: 168 },
+  'bulk-email': { x: 360, y: 227 },
+  'send-to-ca': { x: 259, y: 257 },
+  'email-invoices': { x: 478, y: 299 }
 };
 
 /* Opening the menu, and ticking the rows it would act on. */
 export const tapEffects = {
   'bulk-actions': { bulk: 1 },
   'select-all': { ticked: 2 },
-  'tick-0': { ticked: 1 }
+  'tick-0': { ticked: 1 },
+  /* Choosing Bulk Download closes the menu it was in and opens the dialog. */
+  'bulk-download': { bulk: 0, downloading: 1 }
 };
 
 /* The menu drops over the table, so the ring finishes on the button. */
-export const dismisses = ['bulk-actions'];
+export const dismisses = ['bulk-actions', 'bulk-download'];
 
 /* What fits above the floating pill in a 16:9 window. Five, not six: an
  * unpaid row is two lines tall now that it says what is still owed. */
@@ -89,6 +116,12 @@ export function render(data, state) {
   const ticked = Number(state?.ticked ?? 0);
   const allTicked = ticked >= 2;
   const automated = Boolean(data?.sales?.automated);
+  const downloading = Number(state?.downloading ?? 0) > 0;
+  /* The address a clip types into the dialog, and what it unlocks. */
+  const typed = String(state?.typed ?? '');
+  /* How many rows are ticked: all of them from the header's box, one from
+     the first row's, none before either is pressed. */
+  const picked = allTicked ? Math.min(ROWS, day.bills.length) : (ticked >= 1 ? 1 : 0);
   const paid = day.bills.filter(b => b.paid).reduce((t, b) => t + b.amount, 0);
   const unpaid = day.total - paid;
 
@@ -159,7 +192,7 @@ export function render(data, state) {
         <div class="mb-abtn ghost" id="bulk-actions"><span class="ico">${icons.sliders(10)}</span>Bulk Actions <span class="ico mb-chev">${icons.chevDown(9)}</span></div>
         ${bulk ? `
           <div class="mb-menu">
-            <div class="mb-menu-i"><span class="ico">${icons.download(10)}</span>Bulk Download</div>
+            <div class="mb-menu-i"><span class="mb-menu-pick" id="bulk-download"><span class="ico">${icons.download(10)}</span>Bulk Download</span></div>
           </div>` : ''}
       </div>
       <div class="mb-abtn primary" id="new-bill">Create Sales Invoice</div>
@@ -183,6 +216,54 @@ export function render(data, state) {
     </div>
     <div class="mb-rows">${rows.map(row).join('')}</div>
   </div>
+
+  ${downloading ? `
+    <div class="gdscrim"></div>
+    <div class="gdx-win bdl">
+      <div class="gdx-top">
+        <div class="gdx-ttl">Invoice Bulk Download</div>
+        <span class="gdx-x">${icons.close(10)}</span>
+      </div>
+
+      <div class="bdl-body">
+        <!-- These two share a panel; Email and Send to CA below it do not. -->
+        <div class="bdl-panel">
+          <div class="bdl-f">
+            <div class="gdx-k">Select Date Range</div>
+            <div class="gdx-v" id="bulk-range">
+              <span class="grow"><span class="ico">${icons.calendar(10)}</span>Last 7 days</span>
+              <span class="ico">${icons.chevDown(10)}</span>
+            </div>
+          </div>
+          <div class="bdl-f">
+            <div class="gdx-k">Select Party (Optional)</div>
+            <div class="gdx-v" id="bulk-party">
+              <span class="grow ell">${esc(data?.party?.name || '')}</span>
+              <span class="ico">${icons.close(9)}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bdl-f">
+          <div class="gdx-k">Email</div>
+          <div class="gdx-v" id="bulk-email">
+            <span class="grow${typed ? '' : ' ghost'}">${typed ? esc(typed) + '<span class="caret"></span>' : 'Enter Your Email'}</span>
+          </div>
+        </div>
+
+        <!-- The id is on the box and the words, not on the row behind them:
+             the row is the dialog's width and its middle is blank. -->
+        <div class="bdl-ca"><span class="bdl-pick" id="send-to-ca"><span class="tickbox"></span>Send to CA</span></div>
+      </div>
+
+      <div class="gdx-foot">
+        <!-- The rows this screen has ticked, not a number written down. -->
+        <div class="bdl-count">${picked} Invoice(s) Selected</div>
+        <div class="grow"></div>
+        <div class="mb-abtn ghost">Cancel</div>
+        <div class="mb-abtn primary${typed ? '' : ' off'}" id="email-invoices">Email</div>
+      </div>
+    </div>` : ''}
 
   ${pendingActions()}
 </div>`;

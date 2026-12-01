@@ -115,7 +115,7 @@ const SHOTS = {
   'godown-stock': [WHOLESALE, 1.6, [T('loc-1', 0.4)]],
   'mbb-desktop-godowns': [WHOLESALE, 1.6, [T('godown-select', 0.4)]],
   'mbb-desktop-party': [WHOLESALE, 1.6, [T('tab-ledger', 0.4)]],
-  'mbb-desktop-sales-list': [WHOLESALE_AUTO, 2.2, [T('select-all', 0.3), T('bulk-actions', 1.2)]],
+  'mbb-desktop-sales-list': [WHOLESALE_AUTO, 2.6, [T('select-all', 0.3), T('bulk-actions', 1.0), T('bulk-download', 1.6), { at: 2.0, do: 'type', target: 'bulk-email', text: 'ca@example.com' }]],
   'eway-bill': [WHOLESALE, 1],
   'e-invoice': [WHOLESALE, 1],
   'mbb-desktop-create-godown': [WHOLESALE, 1.6, [{ at: 0.3, do: 'type', target: 'godown-name', text: 'Transport Nagar Shed' }]],

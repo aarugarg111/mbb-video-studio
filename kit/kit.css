@@ -1645,7 +1645,7 @@
 /* The part of a share row a person would point at: the icon and the word,
    not the full width of the menu behind them. The tap target is measured on
    this, so the ring lands on the option rather than in the space beside it. */
-.mb-share-pick { display: inline-flex; align-items: center; gap: 7px; }
+.mb-share-pick, .mb-menu-pick { display: inline-flex; align-items: center; gap: 7px; }
 
 /* The firmest tone reads as a warning rather than as one more chip, and says
    what it actually does - a legal notice is not a louder reminder. */
@@ -2270,6 +2270,30 @@
 .gdx-cur { margin-top: 5px; font-size: 9px; color: var(--mbb-ink-muted); }
 .gdx-cur + .gdx-f { margin-top: 9px; }
 .gdx-foot { display: flex; justify-content: flex-end; gap: 7px; padding: 9px 12px; border-top: 1px solid var(--mbb-hairline); }
+
+/* Invoice Bulk Download: the same shell as the Transfer dialog, wider, with
+   the range and the party sharing a panel and the e-mail below it. */
+.gdx-win.bdl { width: 300px; }
+.bdl-body { padding: 10px 12px 12px; }
+.bdl-panel { display: flex; gap: 10px; padding: 7px 8px; border-radius: 6px; background: var(--mbb-strip-grey); }
+.bdl-panel .bdl-f { flex: 1; min-width: 0; }
+.bdl-body > .bdl-f { margin-top: 9px; }
+.bdl-f .gdx-v { background: var(--mbb-surface); }
+.bdl-f .gdx-v .ghost { color: var(--mbb-ink-muted); }
+/* A long party name has to end in dots, not mid-letter: a flex box does not
+   do that, so this one value is laid out as plain text. */
+.gdx-v .grow.ell { display: block; }
+.bdl-ca { margin-top: 11px; font-size: 10px; color: var(--mbb-ink); }
+.bdl-pick { display: inline-flex; align-items: center; gap: 7px; }
+.bdl-count { font-size: 9px; color: var(--mbb-ink-muted); }
+/* Only the wide dialog's footer carries a count at the left; the narrow
+   one's buttons stay right-aligned, which they stopped doing when this was
+   written without the .bdl in front of it. */
+.bdl .gdx-foot { align-items: center; justify-content: flex-start; }
+.bdl .gdx-foot .grow { flex: 1; }
+/* Nothing to e-mail until an address is typed, which is how the recording
+   shows it: the button is there, in its own colour, and dead. */
+.mb-abtn.primary.off { background: var(--mbb-tint-100); border-color: var(--mbb-tint-100); color: var(--mbb-primary-light); }
 
 .gdsub2 { margin-top: 5px; font-size: 10px; color: var(--mbb-ink-muted); }
 
