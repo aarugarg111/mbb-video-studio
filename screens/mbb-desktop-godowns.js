@@ -2,7 +2,7 @@ import { esc } from '../src/esc.js';
 import { icons } from '../src/icons.js';
 import { formatINR } from '../src/money.js';
 import { itemsFor } from './items.js';
-import { spread, codeFor } from './godowns.js';
+import { spread, codeFor, unitValue } from './godowns.js';
 import { atPlace } from './godown-stock.js';
 import { sidebar, pendingActions } from './mbb-desktop-chrome.js';
 
@@ -78,7 +78,7 @@ export function render(data, state) {
       <div class="mb-c nm">${esc(item.name)}</div>
       <div class="mb-c code">${esc(codeFor(item, i))}</div>
       <div class="mb-c gdq">${atPlace(item, place).toFixed(0)} ${esc(item.unit || 'PCS')}</div>
-      <div class="mb-c gdq">${formatINR(Math.round(atPlace(item, place) * Number(item.purchase ?? item.rate ?? 0)))}</div>
+      <div class="mb-c gdq">${formatINR(Math.round(atPlace(item, place) * unitValue(item)))}</div>
       <div class="mb-c gdq">${formatINR(item.rate ?? 0)}</div>
     </div>`;
 

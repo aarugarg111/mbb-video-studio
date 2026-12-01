@@ -63,9 +63,22 @@ const rupees = n => '₹ ' + Number(n || 0).toLocaleString('en-IN');
  * total fall, and the screen follows instead of contradicting it. */
 const purchaseOf = item => Number(item.purchase ?? Math.round(Number(item.rate || 0) * 0.88));
 
+/* What ONE unit of stock counts as worth.
+ *
+ * MEASURED off the demo's item page at 1:04: Current Stock 150 PCS, Stock
+ * Value Rs 33,000, Sales Price Rs 220, Purchase Price Rs 180. 150 x 220 is
+ * 33,000 exactly, and 150 x 180 is not. The app values stock at what it will
+ * sell for.
+ *
+ * This studio valued it at cost, in three places, which is the accountant's
+ * answer rather than the app's. Kept in ONE function so the Items page, the
+ * godown pages and the item page cannot drift apart, since a clip can show
+ * two of them in a row. */
+export const unitValue = item => Number(item?.rate ?? 0) || purchaseOf(item);
+
 export function stockValue(data) {
   return itemsFor(data).reduce(
-    (sum, item) => sum + Number(item.stock ?? 90) * purchaseOf(item), 0
+    (sum, item) => sum + Number(item.stock ?? 90) * unitValue(item), 0
   );
 }
 

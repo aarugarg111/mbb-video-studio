@@ -46,6 +46,7 @@ import * as mbbDesktopScanReading from './mbb-desktop-scan-reading.js';
 import * as mbbDesktopScanDone from './mbb-desktop-scan-done.js';
 import * as mbbDesktopParties from './mbb-desktop-parties.js';
 import * as mbbDesktopItems from './mbb-desktop-items.js';
+import * as mbbDesktopItem from './mbb-desktop-item.js';
 import * as mbbDesktopCreateInvoice from './mbb-desktop-create-invoice.js';
 import * as mbbDesktopInvoice from './mbb-desktop-invoice.js';
 import * as mbbDesktopPurchase from './mbb-desktop-purchase.js';
@@ -125,6 +126,7 @@ export const SCREENS = {
   [mbbDesktopCreateItem.name]: mbbDesktopCreateItem,
   [mbbDesktopParties.name]: mbbDesktopParties,
   [mbbDesktopItems.name]: mbbDesktopItems,
+  [mbbDesktopItem.name]: mbbDesktopItem,
   [mbbDesktopCreateInvoice.name]: mbbDesktopCreateInvoice,
   [mbbDesktopInvoice.name]: mbbDesktopInvoice,
   [mbbDesktopPurchase.name]: mbbDesktopPurchase,

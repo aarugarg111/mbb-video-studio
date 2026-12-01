@@ -134,6 +134,10 @@ export const SCREENS = {
      laptop screen: it is where a laptop bill starts, the way the + Bill /
      Invoice pill is on the phone. */
   'mbb-desktop-parties': ['create-sales-invoice', 'create-party', 'to-collect', 'party-row-0', 'reports'],
+  /* One item opened: what it costs, what it sells for, what is left and what
+     tax it carries. The four tabs are drawn but only Item Details has ever
+     been seen, so nothing behind the other three can be tapped. */
+  'mbb-desktop-item': ['back', 'print-barcode', 'adjust-stock', 'edit-item', 'result-0'],
   'mbb-desktop-items': ['create-sales-invoice', 'create-item', 'low-stock',
     'item-row-0', 'item-row-1', 'item-row-2', 'item-row-3', 'item-row-4', 'bulk-actions', 'select-all'],
   /* The same laptop page already filtered, so picking 'a laptop' does not

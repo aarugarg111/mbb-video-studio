@@ -3,7 +3,7 @@ import { icons } from '../src/icons.js';
 import { formatINR } from '../src/money.js';
 import { isLow } from './items.js';
 import { itemsFor, lowStockFor } from './items.js';
-import { codeFor } from './godowns.js';
+import { codeFor, unitValue } from './godowns.js';
 import { sidebar, topActions, referralStrip, pendingActions } from './mbb-desktop-chrome.js';
 
 export const name = 'mbb-desktop-items';
@@ -92,8 +92,8 @@ export function render(data, state) {
   const room = Math.max(0, rows.length * ROW - VISIBLE);
   const scroll = Math.min(room, Math.max(0, Number(state?.scroll ?? 0)));
 
-  const stockValue = all.reduce((t, i) =>
-    t + (Number(i.purchase ?? i.rate ?? 0) * Number(i.stock ?? 0)), 0);
+  /* Valued the way the app values it - at the selling price. See unitValue. */
+  const stockValue = all.reduce((t, i) => t + (unitValue(i) * Number(i.stock ?? 0)), 0);
 
   const card = (label, value, icon, kind, id) => `
     <div class="mb-stat ${kind}" ${id ? `id="${id}"` : ''}>

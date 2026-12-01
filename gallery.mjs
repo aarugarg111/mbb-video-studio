@@ -72,6 +72,19 @@ const WHOLESALE = {
    what puts "Automated Bill" on the sales list. */
 const WHOLESALE_AUTO = { ...WHOLESALE, sales: { automated: true } };
 
+/* The same wholesaler, with one item filled in the way a shop that uses the
+   whole item card fills it: a code, a group, a tax code, a second unit and
+   two custom fields. */
+const WHOLESALE_ITEM = {
+  ...WHOLESALE,
+  items: [
+    { name: 'SUGAR 50KG BAG', rate: 2400, qty: 10, gst: 5, unit: 'BAG', purchase: 2210,
+      stock: 180, lowAt: 20, category: 'Staples', hsn: '1701', unit2: 'KG',
+      custom: { Grade: 'M-30', Mill: 'Nagpur', Packing: 'Jute' } },
+    ...WHOLESALE.items.slice(1)
+  ]
+};
+
 const MOMOS = {
   ...SHOP,
   business: { name: 'JHANVI MOMOS CORNER' },
@@ -128,6 +141,7 @@ const SHOTS = {
   'tally-receivables': [CASHFLO, 1],
   'mcf-desktop': [CASHFLO, 2.2, [T('setup-automation')]],
   'mbb-desktop-parties': [SHOP, 1],
+  'mbb-desktop-item': [WHOLESALE_ITEM, 1.6],
   'mbb-desktop-items': [WHOLESALE, 2.2, [T('select-all', 0.4)]],
   'mbb-desktop-create-invoice': [SHOP, 2.2, [T('upload')]],
   /* Record Payment is this screen's payoff - Unpaid becomes Paid - and the

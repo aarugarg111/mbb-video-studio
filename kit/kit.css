@@ -1513,6 +1513,58 @@
 .itm-filter { display: flex; align-items: center; gap: 5px; padding: 5px 9px; border: 1px solid var(--mbb-border);
   border-radius: 6px; background: var(--mbb-surface); color: var(--dsk-ink); font-size: 8.5px; white-space: nowrap; }
 
+/* --- One item, opened (the demo at 1:04) ------------------------------- */
+
+/* The search column between the rail and the page. */
+.it-find { width: 112px; flex: none; display: flex; flex-direction: column; gap: 7px;
+  padding: 10px 8px; border-right: 1px solid var(--mbb-hairline); background: var(--mbb-surface); }
+.it-find .mb-search { flex: none; gap: 4px; font-size: 7.5px; padding: 5px 7px; }
+.it-find .grow { flex-grow: 1; }
+.it-new { padding: 7px; border: 1px dashed var(--dsk-link-edge); border-radius: 5px;
+  color: var(--mbb-primary); font-size: 8px; text-align: center; }
+/* The name and the stock on ONE line, centred. In the app they sit on two,
+   the stock in the lower right - which left the middle of the card blank,
+   and the audit is right that a ring landing on blank space is a ring
+   pointing at nothing. */
+.it-hit { display: flex; align-items: center; gap: 4px; padding: 7px; 
+  border: 1px solid var(--mbb-tint-300); border-radius: 5px; background: var(--mbb-tint-300);
+  font-size: 7.5px; color: var(--dsk-ink); }
+.it-hit .grow { flex-grow: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.it-hit-q { color: var(--dsk-muted); font-size: 7px; white-space: nowrap; }
+
+.it-main { min-width: 0; }
+.it-top { gap: 7px; }
+/* The name takes what the four buttons leave and no more: wrapped, it made
+   the row two lines tall and pushed the tabs down past the measured tap. */
+.it-top .mb-title { min-width: 0; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Four controls, a chip and a name inside the page beside the rail and the
+   search column: the buttons give the name its room. */
+.it-top .mb-abtn { padding: 4px 7px; font-size: 7.5px; gap: 3px; }
+.it-top .grow { flex-grow: 1; }
+.it-back { display: inline-flex; color: var(--dsk-ink); }
+.it-chip { padding: 2px 7px; border-radius: 4px; background: var(--dsk-paid-bg); color: var(--dsk-in);
+  font-size: 7.5px; font-weight: 700; white-space: nowrap; }
+.it-chip.low { background: var(--dsk-part-bg); color: var(--dsk-part); }
+.it-tabs { gap: 14px; }
+.it-tabs .pt-tab { display: flex; align-items: center; gap: 4px; font-size: 9px; }
+
+.it-cards { display: flex; gap: 10px; margin: 10px 14px 0; align-items: flex-start; }
+.it-card { flex: 1; min-width: 0; border: 1px solid var(--mbb-border); border-radius: 7px;
+  background: var(--mbb-surface); overflow: hidden; }
+.it-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.it-head { display: flex; align-items: center; gap: 5px; padding: 6px 9px;
+  background: var(--dsk-panel); border-bottom: 1px solid var(--mbb-hairline);
+  font-size: 8.5px; font-weight: 700; color: var(--dsk-ink); }
+.it-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 10px; padding: 9px; }
+.it-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+.it-f { min-width: 0; }
+.it-k { display: flex; align-items: center; gap: 3px; color: var(--dsk-muted); font-size: 7.5px; }
+.it-v { margin-top: 2px; color: var(--dsk-ink); font-size: 9px; font-weight: 600;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.it-i { display: inline-flex; color: var(--dsk-muted); }
+.it-tax { color: var(--dsk-muted); font-size: 6.5px; font-weight: 400; }
+.it-on { color: var(--dsk-in); }
+
 /* The Profit and Loss report on a laptop. One table, headed Particulars and
  * Amount, with Gross Profit and Net Profit shaded - no cards, no columns.
  * The table stops short of the right edge, as the real one does. */
