@@ -217,6 +217,17 @@ export const RecipeSchema = z.object({
       })
     )
   }),
+  /* WhatsApp sends two different messages and the difference matters: a bill
+   * SHARED the moment it is made carries the PDF and a line of the owner's
+   * own words, while a bill CHASED weeks later carries a link and
+   * myBillBook's payment-pending wording. The screen used to send the
+   * reminder for both, so billing clips ended by telling the customer their
+   * payment was overdue. reminder: true picks the chasing message; message
+   * replaces the owner's line, or null leaves the studio's own. */
+  whatsapp: z.object({
+    reminder: z.boolean(),
+    message: z.string().nullable()
+  }),
   /* Nullable rather than optional: a strict output schema is more reliable
    * when every field is always present, so the model emits endCard: null when
    * the clip should not close on a branded card. Without this field at all,

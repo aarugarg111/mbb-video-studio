@@ -1,8 +1,8 @@
 import { esc } from '../src/esc.js';
 import { icons } from '../src/icons.js';
 import { formatINR, summarise } from '../src/money.js';
-import { invoiceOf } from '../src/invoice.js';
-import { contactName, initial } from './wa-chrome.js';
+import { invoiceOf, invoiceFileName } from '../src/invoice.js';
+import { contactName, initial, FILE_META } from './wa-chrome.js';
 
 export const name = 'wa-web';
 
@@ -25,9 +25,16 @@ export const name = 'wa-web';
  *   - The message is ALREADY WRITTEN when the tab opens - myBillBook composes
  *     it - and the owner's last act is pressing Send. That is why `send` is
  *     the only thing here worth tapping.
- *   - What it sends is a LINK to the invoice, with a preview card above the
- *     message, not a PDF attachment. The phone attaches a PDF; the desktop
- *     sends a link. They are different flows and this is the desktop one.
+ *   - What it sends depends on WHY. Sharing a bill that was just made
+ *     attaches the invoice PDF, with a line of the owner's own words beside
+ *     it. Chasing a bill weeks later sends a LINK with myBillBook's
+ *     payment-pending wording and a preview card above it.
+ *
+ * CORRECTED: this screen used to send the reminder for both, so a clip that
+ * made a bill and shared it ended by telling the customer their payment was
+ * overdue - seconds after the bill was written. It rendered perfectly and
+ * said the wrong thing, which is the kind of fault only somebody who knows
+ * the product can see. A clip now asks for the reminder when it wants one.
  *
  * The chat list down the left is INVENTED, every row of it. The recording is
  * somebody's actual WhatsApp: real people, real businesses, real numbers,
@@ -61,6 +68,10 @@ export const dismisses = ['send'];
 /* Other conversations, so the list looks like a working day rather than one
  * chat. Trades, not people: a shop's WhatsApp is mostly suppliers and
  * customers, and a business name says that without inventing a person. */
+/* What an owner types when the bill is attached. Their words, not the
+ * product's, so a recipe may replace it with the script's own line. */
+export const SHARE_MESSAGE = 'Namaste, yeh raha aapka bill.';
+
 const OTHER_CHATS = [
   ['Verma Hardware Supply', 'Stock bhej diya hai'],
   ['Cement Depot', 'Rate list attached'],
@@ -79,13 +90,38 @@ export function render(data, state) {
   /* myBillBook's own wording, which is product copy rather than anything out
      of the recording's conversations. The figures are the recipe's. */
   const link = 'mybillbook.in/cpp/invoice';
-  const body = `Hi Sir/Ma&#8217;am,
+
+  /* Which of the two messages this clip is. Sharing a fresh bill is the
+     common one and so the default; a collections script asks for the other
+     with "whatsapp: { reminder: true }". */
+  const reminder = data?.whatsapp?.reminder === true;
+  const file = invoiceFileName(data ?? {});
+
+  /* The owner's own words, which is why a recipe can write them. Short,
+     because somebody typing on a laptop beside a customer is short. */
+  const said = String(data?.whatsapp?.message ?? SHARE_MESSAGE);
+
+  const body = reminder
+    ? `Hi Sir/Ma&#8217;am,
 Your payment of ${formatINR(sums.total)} against invoice number: ${esc(String(inv.number))} is pending.
 
 You can view invoice here: ${link}
 
 Thank you,
-${esc(shop)}`;
+${esc(shop)}`
+    : esc(said);
+
+  /* What rides above the words: the bill itself when it is being shared, a
+     link preview when it is being chased. */
+  const carried = reminder
+    ? `<div class="ww-card">
+          <div class="ww-cardk">mybillbook.in</div>
+          <div class="ww-cardl">${esc(link)}</div>
+        </div>`
+    : `<div class="ww-file">
+          <span class="ico">${icons.pdfFile(18)}</span>
+          <div class="tx"><div class="fn">${esc(file)}</div><div class="fm">${FILE_META}</div></div>
+        </div>`;
 
   const chat = ([nm, last], i) => `
     <div class="ww-row${i === 0 ? ' on' : ''}">
@@ -127,10 +163,7 @@ ${esc(shop)}`;
       <div class="ww-day">Today</div>
       ${sent ? `
       <div class="ww-bubble">
-        <div class="ww-card">
-          <div class="ww-cardk">mybillbook.in</div>
-          <div class="ww-cardl">${esc(link)}</div>
-        </div>
+        ${carried}
         <div class="ww-msg">${body}</div>
         <div class="ww-stamp">11:59 <span class="ico tick">${icons.check(10)}</span></div>
       </div>` : ''}
@@ -144,8 +177,9 @@ ${esc(shop)}`;
     </div>` : `
     <div class="ww-compose tall">
       <div class="ww-preview">
-        <div class="ww-cardk">mybillbook.in</div>
-        <div class="ww-cardl">${esc(link)}</div>
+        ${reminder ? `<div class="ww-cardk">mybillbook.in</div>
+        <div class="ww-cardl">${esc(link)}</div>` : `<span class="ico">${icons.pdfFile(18)}</span>
+        <div class="tx"><div class="fn">${esc(file)}</div><div class="fm">${FILE_META}</div></div>`}
       </div>
       <div class="ww-composerow">
         <span class="ico" id="attach">${icons.attach(14)}</span>

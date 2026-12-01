@@ -128,6 +128,9 @@ const SHOTS = {
   'share-sheet': [SHOP, 2, [T('contact-0')]],
   'wa-attach': [SHOP, 1],
   'wa-chat': [SHOP, 1],
+  /* Shown AFTER Send, because the bill landing in the chat is the moment the
+     whole sharing clip walks toward. */
+  'wa-web': [SHOP, 1.6, [T('send', 0.4)]],
   'sales-list': [MOMOS, 2, [T('change-range')]],
   'profit-loss': [MOMOS, 1],
   'mcf-dashboard': [CASHFLO, 1],

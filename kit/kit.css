@@ -2061,6 +2061,17 @@
 .ww-bubble { align-self: flex-end; max-width: 250px; padding: 6px 8px 4px; border-radius: 8px; background: var(--wa-bubble-out); }
 .ww-card, .ww-preview { padding: 5px 7px; border-radius: 6px; background: var(--wa-bubble-inner); margin-bottom: 4px; }
 .ww-cardk { font-size: 7.5px; font-weight: 700; }
+/* The bill riding on the message, the laptop's half of the phone's
+   .wa-filecard - same card, a desk screen's sizes. */
+.ww-file { display: flex; align-items: center; gap: 6px; padding: 5px 7px; border-radius: 6px;
+  background: var(--wa-bubble-inner); margin-bottom: 4px; }
+.ww-file .tx { min-width: 0; }
+.ww-file .fn { font-size: 7.5px; line-height: 1.25; color: var(--wa-text); word-break: break-all; }
+.ww-file .fm { margin-top: 1px; font-size: 7px; color: var(--wa-text-muted); }
+.ww-preview .tx { min-width: 0; }
+.ww-preview .fn { font-size: 7.5px; line-height: 1.25; color: var(--wa-text); word-break: break-all; }
+.ww-preview .fm { margin-top: 1px; font-size: 7px; color: var(--wa-text-muted); }
+.ww-preview:has(.fn) { display: flex; align-items: center; gap: 6px; }
 .ww-cardl { margin-top: 1px; font-size: 7px; color: var(--wa-text-muted); word-break: break-all; }
 .ww-msg { font-size: 8px; line-height: 1.45; white-space: pre-line; }
 .ww-stamp { margin-top: 2px; text-align: right; font-size: 6.5px; color: var(--wa-text-muted); }
