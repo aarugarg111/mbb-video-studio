@@ -1129,6 +1129,11 @@
 .mb-theme-x { flex: none; color: var(--dsk-muted); }
 
 .mb-vbar { display: flex; gap: 5px; }
+/* The right of the title row: Profit Details, an overflow with something
+   waiting in it, and the keyboard-shortcuts button. */
+.mb-vtop { margin-left: auto; display: flex; align-items: center; gap: 5px; }
+.mb-vicon { position: relative; display: flex; align-items: center; justify-content: center; width: 19px; height: 19px; border-radius: 6px; border: 1px solid var(--dsk-rule); color: var(--dsk-muted); }
+.mb-vdot { position: absolute; right: -2px; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--dsk-late); }
 /* Six buttons across a 720-wide window, where the real app has them across
    1900. They are the app's own labels, so what gives is the type size - a
    button whose text wraps, or whose last one falls off the edge, is worse than
@@ -1630,10 +1635,13 @@
 .ci-foot { flex: none; display: flex; justify-content: flex-end; gap: 7px; padding: 8px 12px; border-top: 1px solid var(--dsk-rule); }
 
 /* The Share menu on a laptop invoice: the phone's share sheet as a menu. */
-.mb-sharemenu { position: absolute; left: 300px; top: 104px; width: 132px; padding: 8px; border-radius: 8px; background: var(--dsk-modal); border: 1px solid var(--dsk-rule); }
+.mb-sharemenu { position: absolute; left: 342px; top: 113px; width: 88px; padding: 4px 6px; border-radius: 8px; background: var(--dsk-modal); border: 1px solid var(--dsk-rule); }
 .mb-share-k { font-size: 8px; color: var(--dsk-muted); margin-bottom: 5px; }
 .mb-share-i { display: flex; align-items: center; gap: 7px; padding: 6px 7px; border-radius: 6px; font-size: 9px; font-weight: 600; }
-.mb-share-i:first-of-type { background: var(--dsk-panel); }
+/* The app's menu does not tint its first row; it rules between them. */
+.mb-share-i + .mb-share-i { border-top: 1px solid var(--dsk-rule); }
+/* The print menu hangs under Print Thermal, the share menu under Share. */
+.mb-sharemenu.print { left: 243px; width: 96px; }
 /* The part of a share row a person would point at: the icon and the word,
    not the full width of the menu behind them. The tap target is measured on
    this, so the ring lands on the option rather than in the space beside it. */

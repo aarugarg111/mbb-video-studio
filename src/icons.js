@@ -30,6 +30,10 @@ export const icons = {
   edit: (s = 26) => svg(s, '<path d="M4 20l1-4 11-11 3 3L8 19l-4 1zM14 7l3 3"/>', 'stroke-width="1.8"'),
   trash: (s = 26) => svg(s, '<path d="M5 7h14M10 4h4M7 7l1 13h8l1-13M10 11l4 5M14 11l-4 5"/>', 'stroke-width="1.8"'),
   more: (s = 26) => svg(s, '<circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/>'),
+  /* The keyboard-shortcuts button at the right of an invoice's title row,
+     read off the product demo at 2:17. A plain keyboard: a wide tray with
+     three rows of keys and a space bar. */
+  keyboard: (s = 20) => svg(s, '<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 9.5h.01M9.5 9.5h.01M13 9.5h.01M16.5 9.5h.01M6 12.5h.01M9.5 12.5h.01M13 12.5h.01M16.5 12.5h.01M8 15.5h8"/>', 'stroke-width="1.6" stroke-linecap="round"'),
   print: (s = 26) => svg(s, '<path d="M7 9V4h10v5M7 17H4v-7h16v7h-3M7 14h10v6H7z"/>', 'stroke-width="1.7"'),
   /* The Reports page marks a favourite with a solid star, and offers the
    * report by email beside the download. */

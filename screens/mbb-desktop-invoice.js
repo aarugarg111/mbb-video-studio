@@ -28,14 +28,18 @@ export const url = 'mybillbook.in/app/home/vouchers/sales_invoice/view';
 export const targets = {
   /* The rail's own button, where a laptop bill starts. */
   'create-sales-invoice': { x: 63, y: 46 },
-  'record-payment': { x: 665, y: 93 },
-  'generate-eway': { x: 481, y: 94 },
-  'generate-einvoice': { x: 574, y: 94 },
-  'share': { x: 357, y: 93 },
+  'record-payment': { x: 665, y: 102 },
+  'generate-eway': { x: 481, y: 102 },
+  'generate-einvoice': { x: 574, y: 102 },
+  'share': { x: 373, y: 102 },
   /* On the icon and the word, not the middle of the row behind them. */
-  'share-whatsapp': { x: 349, y: 140 },
-  'download-pdf': { x: 187, y: 93 },
-  'theme-store': { x: 423, y: 55 }
+  'share-whatsapp': { x: 388, y: 130 },
+  'download-pdf': { x: 187, y: 102 },
+  'print-thermal': { x: 288, y: 102 },
+  /* On the words inside the menu row, not the row behind them. */
+  'print-pdf': { x: 277, y: 130 },
+  'profit-details': { x: 616, y: 23 },
+  'theme-store': { x: 423, y: 63 }
 };
 
 /* Recording the payment is the beat: unpaid becomes paid on camera.
@@ -113,13 +117,15 @@ export const tapEffects = {
   'generate-eway': { eway: 1 },
   'record-payment': { paid: 1 },
   share: { sharing: 1 },
-  'share-whatsapp': { sharing: 0 }
+  'share-whatsapp': { sharing: 0 },
+  'print-thermal': { printing: 1 },
+  'print-pdf': { printing: 0 }
 };
 
 /* Tapping WhatsApp closes the menu WhatsApp is in, so the menu has to outlive
  * its own ring - otherwise the ring is left expanding over the bill behind it
  * and the clip never shows which option was chosen. See src/timeline.js. */
-export const dismisses = ['share-whatsapp'];
+export const dismisses = ['share-whatsapp', 'print-pdf'];
 
 export function render(data, state) {
   const sums = summarise(data?.items ?? []);
@@ -132,6 +138,7 @@ export function render(data, state) {
   const eway = Number(state?.eway ?? 0) > 0;
   const irnNumber = String(data?.invoice?.irn ?? '29ABCDE1234F1Z5');
   const sharing = Number(state?.sharing ?? 0) > 0;
+  const printing = Number(state?.printing ?? 0) > 0;
   const received = paid ? sums.total : 0;
 
   /* Download, Print and Share each carry a dropdown arrow in the real bar -
@@ -156,6 +163,14 @@ export function render(data, state) {
       <div class="mb-title sm">Sales Invoice #${esc(String(inv.number))}</div>
       <span class="mb-status ${paid ? 'paid' : ''}">${paid ? 'Paid' : 'Unpaid'}</span>
       ${irn ? '<span class="mb-irn-chip">IRN Generated</span>' : ''}
+      <!-- The right of the title row, COPIED from the demo at 2:17: what the
+           bill earned, an overflow with something waiting in it, and the
+           keyboard-shortcuts button. The page had an empty half-row here. -->
+      <div class="mb-vtop">
+        <div class="mb-vbtn" id="profit-details"><span class="ico">${icons.rupeeCircle(11)}</span>Profit Details</div>
+        <div class="mb-vicon"><span class="ico">${icons.more(11)}</span><i class="mb-vdot"></i></div>
+        <div class="mb-vicon"><span class="ico">${icons.keyboard(11)}</span></div>
+      </div>
     </div>
 
     <div class="mb-theme-strip" id="theme-store">
@@ -166,7 +181,10 @@ export function render(data, state) {
 
     <div class="mb-vbar">
       ${action('Download PDF', 'download', 'download-pdf', '', true)}
-      ${action('Print PDF', 'print', '', '', true)}
+      <!-- The button says Print THERMAL - a wholesaler's counter printer -
+           and the four copies are what its menu offers. The studio called
+           the button Print PDF, which is one of the things inside it. -->
+      ${action('Print Thermal', 'print', 'print-thermal', '', true)}
       ${action('Share', 'share', 'share', '', true)}
       <!-- These two were DRAWN and had no ids, so nothing could tap them and
            the model was never told they existed - the same way the phone's
@@ -203,9 +221,16 @@ export function render(data, state) {
         <div class="mb-paper-fit" style="transform: scale(${billScale(data).toFixed(3)})">${billMarkup(data ?? {}, { ...state, appear: 1, received })}</div>
       </div>
 
+      ${printing ? `
+      <div class="mb-sharemenu print">
+        <div class="mb-share-i"><span class="mb-share-pick" id="print-pdf">Print PDF</span></div>
+        <div class="mb-share-i">Print Duplicate</div>
+        <div class="mb-share-i">Print Triplicate</div>
+        <div class="mb-share-i">Print All Copies</div>
+      </div>` : ''}
+
       ${sharing ? `
       <div class="mb-sharemenu">
-        <div class="mb-share-k">Share this invoice</div>
         <!-- The id is on the icon and the word, NOT on the row around them.
              A menu row is as wide as the menu; its contents are about half
              that and sit at the left. Measured on the row, the tap point came
@@ -213,9 +238,9 @@ export function render(data, state) {
              WhatsApp rather than on it, which reads as pressing nothing. The
              element a target names has to be the part a person would say they
              were pointing at. -->
-        <div class="mb-share-i"><span class="mb-share-pick" id="share-whatsapp"><span class="ico">${icons.whatsapp(12)}</span>WhatsApp</span></div>
-        <div class="mb-share-i"><span class="ico">${icons.share(12)}</span>Email</div>
-        <div class="mb-share-i"><span class="ico">${icons.linkChain(12)}</span>Copy link</div>
+        <div class="mb-share-i"><span class="mb-share-pick" id="share-whatsapp"><span class="ico">${icons.whatsapp(12)}</span>Whatsapp</span></div>
+        <div class="mb-share-i"><span class="ico">${icons.mail(12)}</span>SMS</div>
+        <div class="mb-share-i"><span class="ico">${icons.linkChain(12)}</span>Copy Link</div>
       </div>` : ''}
 
       <!-- The real panel puts what the bill is worth at the top and what is
